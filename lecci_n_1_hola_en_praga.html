@@ -86,9 +86,22 @@
             gap: 10px; 
             margin: 20px 0; 
             flex-wrap: wrap; 
-            font-family: system-ui, -apple-system, sans-serif; 
+            font-family: system-ui, -apple-system, sans-serif;
         }
-        .btn { 
+        .gender-legend {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.85rem;
+            background: rgba(128,128,128,0.05);
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-color { width: 12px; height: 12px; border-radius: 50%; }
+        .btn {
             background: transparent; 
             border: 1px solid var(--accent-color); 
             color: var(--accent-color); 
@@ -267,6 +280,27 @@
         <button class="btn" onclick="togglePronunciation()">Mostrar/Ocultar Pronunciación</button>
         <button class="btn" onclick="toggleTranslation()">Ocultar Español (Fase Activa)</button>
         <button class="btn" onclick="toggleSolutions()">Mostrar/Ocultar Soluciones</button>
+    </div>
+
+    <!-- Guía rápida visual para el estudiante -->
+    <div class="gender-legend">
+        <span style="font-weight: bold; margin-right: 5px;">Guía de Géneros AFS:</span>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--masculine-anim);"></div>
+            <span class="g-ma">Masculino Animado</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--masculine-inanim);"></div>
+            <span class="g-mi">Masculino Inanimado</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--feminine);"></div>
+            <span class="g-f">Femenino</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--neutral);"></div>
+            <span class="g-n">Neutro</span>
+        </div>
     </div>
 
     <main class="dialogue">

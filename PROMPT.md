@@ -22,6 +22,7 @@ Cada vez que te solicite un capítulo, debes generar el código HTML y CSS integ
    - Masculino Inanimado (.g-mi): Azul claro (#0288d1)
    - Femenino (.g-f): Ocre/Naranja (#e65100)
    - Neutro (.g-n): Verde (#2e7d32)
+   Incluye SIEMPRE la guía visual de géneros (`.gender-legend`) justo después de los controles, tal como aparece en la plantilla, para que el estudiante recuerde el código de colores.
 
 5. Tres Actividades Interactivas por Lección:
    - Ejercicio 1 (Comprensión Pasiva): Frases nuevas usando la combinación del vocabulario de esta lección y anteriores para traducir mentalmente, con soluciones ocultables.
@@ -58,6 +59,9 @@ Cada vez que te solicite un capítulo, debes generar el código HTML y CSS integ
         .controls { display: flex; gap: 10px; margin: 15px 0; flex-wrap: wrap; font-family: sans-serif; }
         .btn { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
         .btn:hover { background: var(--accent-color); color: #fff; }
+        .gender-legend { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-family: sans-serif; font-size: 0.85rem; background: rgba(128,128,128,0.05); padding: 10px; border-radius: 6px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-color { width: 12px; height: 12px; border-radius: 50%; }
         .sentence-row { display: flex; padding: 12px 0; border-bottom: 1px dashed var(--border-color); }
         .sentence-num { font-family: sans-serif; font-weight: bold; color: var(--accent-color); width: 30px; }
         .sentence-content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
@@ -99,6 +103,15 @@ Cada vez que te solicite un capítulo, debes generar el código HTML y CSS integ
         <button class="btn" onclick="togglePronunciation()">Mostrar/Ocultar Pronunciación</button>
         <button class="btn" onclick="toggleTranslation()">Ocultar Español (Fase Activa)</button>
         <button class="btn" onclick="toggleSolutions()">Mostrar/Ocultar Soluciones</button>
+    </div>
+
+    <!-- Guía rápida visual para el estudiante (incluir SIEMPRE) -->
+    <div class="gender-legend">
+        <span style="font-weight: bold; margin-right: 5px;">Guía de Géneros AFS:</span>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--masculine-anim);"></div><span class="g-ma">Masculino Animado</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--masculine-inanim);"></div><span class="g-mi">Masculino Inanimado</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--feminine);"></div><span class="g-f">Femenino</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--neutral);"></div><span class="g-n">Neutro</span></div>
     </div>
 
     <main class="dialogue">
