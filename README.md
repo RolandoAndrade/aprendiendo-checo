@@ -37,7 +37,6 @@ index.html                       Página índice / hoja de ruta del curso
 lecci_n_1_hola_en_praga.html     Lección 1 — ¡Hola en Praga!
 lecci_n_2_de_d_nde_eres.html     Lección 2 — ¿De dónde eres?
 PROMPT.md                        Prompt de generación con la plantilla fija
-TEMPLATE-pronunciacion.md        Snippet del botón TTS para reutilizar
 ```
 
 ## Cómo añadir una lección
