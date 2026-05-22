@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checo Assimil - Lección 1</title>
+    <style>
+        :root {
+            --bg-color: #faf9f6; 
+            --container-bg: #ffffff; 
+            --text-color: #2b2b2b;
+            --accent-color: #9e1b1b; 
+            --border-color: #e2e0d9; 
+            --pronunciation-color: #555555;
+            --masculine-anim: #0d47a1; 
+            --masculine-inanim: #0288d1; 
+            --feminine: #e65100; 
+            --neutral: #2e7d32;
+            --input-focus: rgba(158, 27, 27, 0.15);
+            --success-color: #2e7d32;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212; 
+                --container-bg: #1e1e1e; 
+                --text-color: #e0e0e0;
+                --accent-color: #ff5252; 
+                --border-color: #333333; 
+                --pronunciation-color: #aaaaaa;
+                --masculine-anim: #42a5f5; 
+                --masculine-inanim: #29b6f6; 
+                --feminine: #ff9800; 
+                --neutral: #66bb6a;
+                --input-focus: rgba(255, 82, 82, 0.25);
+            }
+        }
+        body { 
+            font-family: 'Lora', Georgia, serif; 
+            line-height: 1.6; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            padding: 20px; 
+            display: flex; 
+            justify-content: center; 
+        }
+        .container { 
+            max-width: 800px; 
+            width: 100%; 
+            background-color: var(--container-bg); 
+            padding: 30px; 
+            border-radius: 12px; 
+            border: 1px solid var(--border-color); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        header { 
+            text-align: center; 
+            margin-bottom: 25px; 
+            border-bottom: 2px solid var(--accent-color); 
+            padding-bottom: 15px; 
+        }
+        h1 { 
+            margin: 0; 
+            color: var(--accent-color); 
+            font-size: 1.8rem; 
+            font-weight: 700;
+        }
+        .sub-title { 
+            font-style: italic; 
+            font-size: 1.2rem; 
+            opacity: 0.8; 
+            display: block; 
+            margin-top: 5px;
+        }
+        .meta-info { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            font-size: 0.9rem; 
+            color: var(--text-color); 
+            background: rgba(128,128,128,0.05); 
+            padding: 12px; 
+            border-radius: 6px; 
+            margin-top: 15px; 
+            border-left: 4px solid var(--accent-color); 
+        }
+        .controls { 
+            display: flex; 
+            gap: 10px; 
+            margin: 20px 0; 
+            flex-wrap: wrap; 
+            font-family: system-ui, -apple-system, sans-serif; 
+        }
+        .btn { 
+            background: transparent; 
+            border: 1px solid var(--accent-color); 
+            color: var(--accent-color); 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-size: 0.85rem; 
+            font-weight: 600;
+            transition: all 0.2s; 
+        }
+        .btn:hover { 
+            background: var(--accent-color); 
+            color: #fff; 
+        }
+        .dialogue {
+            margin-top: 20px;
+        }
+        .sentence-row { 
+            display: flex; 
+            padding: 14px 0; 
+            border-bottom: 1px dashed var(--border-color); 
+        }
+        .sentence-num { 
+            font-family: system-ui, sans-serif; 
+            font-weight: bold; 
+            color: var(--accent-color); 
+            width: 35px; 
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        .sentence-content { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+            width: 100%; 
+        }
+        @media (max-width: 600px) { 
+            .sentence-content { 
+                grid-template-columns: 1fr; 
+                gap: 5px; 
+            } 
+        }
+        .czech-block {
+            display: flex;
+            flex-direction: column;
+        }
+        .czech-text { 
+            font-weight: 600; 
+            margin: 0; 
+            font-size: 1.15rem; 
+        }
+        .pronunciation-text { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            font-size: 0.85rem; 
+            color: var(--pronunciation-color); 
+            margin: 4px 0 0 0; 
+            font-style: italic; 
+            opacity: 0.9;
+        }
+        .spanish-block { 
+            margin: 0; 
+            display: flex; 
+            align-items: center; 
+            font-size: 1.05rem; 
+        }
+        
+        /* Clases de Género de la guía AFS */
+        .g-ma { color: var(--masculine-anim); font-weight: bold; }
+        .g-mi { color: var(--masculine-inanim); font-weight: bold; }
+        .g-f { color: var(--feminine); font-weight: bold; }
+        .g-n { color: var(--neutral); font-weight: bold; }
+        
+        .notes-section, .exercises-section { 
+            margin-top: 35px; 
+            background: rgba(128,128,128,0.01); 
+            padding: 24px; 
+            border-radius: 8px; 
+            border: 1px solid var(--border-color); 
+        }
+        .notes-section h3, .exercises-section h3 { 
+            margin-top: 0; 
+            color: var(--accent-color); 
+            border-bottom: 2px solid var(--border-color); 
+            padding-bottom: 8px; 
+            font-size: 1.3rem;
+        }
+        .note-item { 
+            margin-bottom: 16px; 
+            font-size: 0.98rem; 
+            border-left: 3px solid var(--border-color);
+            padding-left: 12px;
+        }
+        .note-item strong {
+            color: var(--accent-color);
+        }
+        .exercise-card { 
+            background: var(--container-bg); 
+            border: 1px solid var(--border-color); 
+            border-radius: 8px; 
+            padding: 18px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .exercise-card h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        .exercise-list { 
+            padding-left: 20px; 
+            margin: 10px 0 0 0; 
+        }
+        .exercise-item { 
+            margin-bottom: 20px; 
+        }
+        .ch-input { 
+            font-family: inherit; 
+            font-size: 1rem; 
+            padding: 6px 12px; 
+            border: 1.5px solid var(--border-color); 
+            border-radius: 6px; 
+            background: var(--bg-color); 
+            color: var(--text-color); 
+            width: 90%; 
+            max-width: 450px; 
+            display: block; 
+            margin-top: 8px; 
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .ch-input-short { 
+            font-family: inherit; 
+            font-size: 1rem; 
+            padding: 4px 8px; 
+            border: 1.5px solid var(--border-color); 
+            border-radius: 6px; 
+            background: var(--bg-color); 
+            color: var(--text-color); 
+            width: 120px; 
+            text-align: center; 
+            display: inline-block;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .ch-input:focus, .ch-input-short:focus { 
+            border-color: var(--accent-color); 
+            box-shadow: 0 0 0 3px var(--input-focus);
+            outline: none; 
+        }
+        .ex-solution { 
+            display: block; 
+            margin-top: 8px; 
+            font-size: 0.9rem; 
+            color: var(--pronunciation-color); 
+            background: rgba(128,128,128,0.04); 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            border-left: 3px solid var(--success-color); 
+            font-style: italic; 
+        }
+        .hidden { 
+            display: none !important; 
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Lección 1: ¡Hola en Praga!</h1>
+        <span class="sub-title">Ahoj v Praze!</span>
+        <div class="meta-info">
+            <strong>Objetivo principal:</strong> Saludos básicos (<em>Ahoj</em>, <em>Dobrý den</em>), presentarse usando el verbo ser o estar (<em>být</em>) en primera persona singular (<em>jsem</em>) y asimilar de manera sutil las longitudes de las vocales en checo.
+        </div>
+    </header>
+
+    <div class="controls">
+        <button class="btn" onclick="togglePronunciation()">Mostrar/Ocultar Pronunciación</button>
+        <button class="btn" onclick="toggleTranslation()">Ocultar Español (Fase Activa)</button>
+        <button class="btn" onclick="toggleSolutions()">Mostrar/Ocultar Soluciones</button>
+    </div>
+
+    <main class="dialogue">
+        <!-- Frase 1 -->
+        <div class="sentence-row">
+            <span class="sentence-num">1</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ahoj!</p>
+                    <p class="pronunciation-text">[á-joy]</p>
+                </div>
+                <p class="spanish-block">¡Hola! (Informal)</p>
+            </div>
+        </div>
+
+        <!-- Frase 2 -->
+        <div class="sentence-row">
+            <span class="sentence-num">2</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Dobrý den!</p>
+                    <p class="pronunciation-text">[dó-brii den]</p>
+                </div>
+                <p class="spanish-block">¡Buenos días! / ¡Buenas tardes! (Formal)</p>
+            </div>
+        </div>
+
+        <!-- Frase 3 -->
+        <div class="sentence-row">
+            <span class="sentence-num">3</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Jsem <span class="g-ma">Carlos</span>. A ty?</p>
+                    <p class="pronunciation-text">[sem Kár-los. a ti?]</p>
+                </div>
+                <p class="spanish-block">Soy Carlos. ¿Y tú?</p>
+            </div>
+        </div>
+
+        <!-- Frase 4 -->
+        <div class="sentence-row">
+            <span class="sentence-num">4</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Já jsem <span class="g-ma">Alena</span>. Těší mě!</p>
+                    <p class="pronunciation-text">[yaa sem Á-le-na. tyé-shii mye!]</p>
+                </div>
+                <p class="spanish-block">Yo soy Alena. ¡Mucho gusto!</p>
+            </div>
+        </div>
+
+        <!-- Frase 5 -->
+        <div class="sentence-row">
+            <span class="sentence-num">5</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Vítej v <span class="g-f">Praze</span>, <span class="g-ma">Carlosi</span>!</p>
+                    <p class="pronunciation-text">[víi-tey f Prá-ze, Kár-lo-si!]</p>
+                </div>
+                <p class="spanish-block">¡Bienvenido a Praga, Carlos!</p>
+            </div>
+        </div>
+
+        <!-- Frase 6 -->
+        <div class="sentence-row">
+            <span class="sentence-num">6</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Děkuju! <span class="g-f">Praha</span> je krásné <span class="g-n">město</span>.</p>
+                    <p class="pronunciation-text">[dyé-ku-yu! Prá-ja ye kráas-nee myés-to]</p>
+                </div>
+                <p class="spanish-block">¡Gracias! Praga es una ciudad hermosa.</p>
+            </div>
+        </div>
+
+        <!-- Frase 7 -->
+        <div class="sentence-row">
+            <span class="sentence-num">7</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Jak se máš?</p>
+                    <p class="pronunciation-text">[yak se máash?]</p>
+                </div>
+                <p class="spanish-block">¿Cómo estás?</p>
+            </div>
+        </div>
+
+        <!-- Frase 8 -->
+        <div class="sentence-row">
+            <span class="sentence-num">8</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Mám se dobře, děkuju. A ty?</p>
+                    <p class="pronunciation-text">[máam se dó-brzhe, dyé-ku-yu. a ti?]</p>
+                </div>
+                <p class="spanish-block">Estoy bien, gracias. ¿Y tú?</p>
+            </div>
+        </div>
+
+        <!-- Frase 9 -->
+        <div class="sentence-row">
+            <span class="sentence-num">9</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Jde to. Jsem rád, že jsem tady.</p>
+                    <p class="pronunciation-text">[gde to. sem raat, zhe sem tá-di]</p>
+                </div>
+                <p class="spanish-block">Ahí va (No va mal). Estoy contento de estar aquí.</p>
+            </div>
+        </div>
+
+        <!-- Frase 10 -->
+        <div class="sentence-row">
+            <span class="sentence-num">10</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">To je skvělé! Měj se hezky, ahoj!</p>
+                    <p class="pronunciation-text">[to ye skvyé-lee! myey se jés-ki, á-joy!]</p>
+                </div>
+                <p class="spanish-block">¡Eso es genial! Que te vaya bien, ¡adiós!</p>
+            </div>
+        </div>
+
+        <!-- Frase 11 -->
+        <div class="sentence-row">
+            <span class="sentence-num">11</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ty taky, ahoj!</p>
+                    <p class="pronunciation-text">[ti tá-ki, á-joy!]</p>
+                </div>
+                <p class="spanish-block">¡Tú también, adiós!</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="notes-section">
+        <h3>Notas de la Lección</h3>
+        
+        <div class="note-item">
+            <strong>1. Registro Formal vs. Informal:</strong> El checo distingue estrictamente entre el trato de confianza y el formal. <strong>Ahoj</strong> es un saludo que sirve tanto para "hola" como para "adiós" de manera informal (con amigos o jóvenes). <strong>Dobrý den</strong> se traduce literalmente como "buen día" y es imprescindible para saludar formalmente a desconocidos, tiendas o personas mayores.
+        </div>
+
+        <div class="note-item">
+            <strong>2. El verbo Ser/Estar (<em>být</em>):</strong> Como habrás notado en la frase 3 (<em>Jsem Carlos</em>), la palabra <strong>jsem</strong> significa "soy" o "estoy". En checo, los pronombres personales de sujeto (como <em>já</em> - "yo") casi siempre se omiten porque la conjugación verbal identifica de manera inequívoca al sujeto. Usar <em>Já jsem</em> (Frase 4) añade un énfasis especial ("¡Yo soy!").
+        </div>
+
+        <div class="note-item">
+            <strong>3. Las vocales largas (čárka):</strong> Las tildes que ves sobre las vocales (por ejemplo, en <em>dobrý</em>, <em>vítat</em>, <em>krásné</em>, <em>máš</em>) no indican que esa sílaba sea la tónica (donde se acentúa la fuerza de voz). En checo, <strong>la fuerza de voz recae SIEMPRE en la primera sílaba</strong> de la palabra. La tilde (<em>čárka</em>) simplemente indica que esa vocal se prolonga aproximadamente el doble de tiempo que una corta.
+        </div>
+
+        <div class="note-item">
+            <strong>4. El código de colores de género:</strong> Los sustantivos en checo tienen tres géneros: masculino, femenino y neutro. Los hemos resaltado en las notas y textos: 
+            <span class="g-ma">Carlos / Alena</span> (masculino/femenino animado de personas), 
+            <span class="g-f">Praha</span> (femenino, típicamente terminados en -a), y 
+            <span class="g-n">město</span> (neutro, típicamente terminado en -o).
+        </div>
+
+        <div class="note-item">
+            <strong>5. Introducción sutil a los casos:</strong> ¿Ves cómo <em>Praha</em> (Praga) cambia a <em>v Praze</em> (en Praga) en la frase 5, y <em>Carlos</em> cambia a <em>Carlosi</em>? El checo declina las terminaciones según la función en la frase o la preposición (caso locativo para lugares y caso vocativo para llamar a alguien). No los memorices ahora, ¡los asimilarás de forma natural!
+        </div>
+
+        <div class="note-item">
+            <strong>6. La temida letra ř:</strong> En <em>dobře</em> [dó-brzhe] aparece este sonido único. Se produce intentando pronunciar una "r" enrollada española y una "sh" francesa/inglesa simultáneamente, haciendo vibrar los dientes frontales. Al principio, pronunciarlo como una "rzh" suave te permitirá comunicarte sin problemas.
+        </div>
+    </section>
+
+    <section class="exercises-section">
+        <h3>Actividades de Fijación</h3>
+        
+        <!-- Ejercicio 1 -->
+        <div class="exercise-card">
+            <h4>Ejercicio 1: Comprensión Pasiva</h4>
+            <p>Lee en voz alta las siguientes oraciones checas e intenta traducirlas mentalmente antes de ver la solución:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>Ahoj, jsem Alena.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Hola, soy Alena.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Praha je krásné město.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Praga es una ciudad hermosa.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Jak se máš, Carlosi?</span>
+                    <span class="ex-solution solution-toggle">Traducción: ¿Cómo estás, Carlos?</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Jsem v Praze.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Estoy en Praga.</span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Ejercicio 2 -->
+        <div class="exercise-card">
+            <h4>Ejercicio 2: Traducción Activa (Escribe en Checo)</h4>
+            <p>Escribe tu traducción directamente en el campo de texto (¡presta atención a las mayúsculas y acentos!):</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>¡Buenos días! (Formal)</span>
+                    <input type="text" class="ch-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span class="ex-solution solution-toggle">Solución: <strong>Dobrý den!</strong> (también se acepta: Dobrý den)</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Soy Carlos.</span>
+                    <input type="text" class="ch-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span class="ex-solution solution-toggle">Solución: <strong>Jsem Carlos.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Praga es una ciudad hermosa.</span>
+                    <input type="text" class="ch-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span class="ex-solution solution-toggle">Solución: <strong>Praha je krásné město.</strong></span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Ejercicio 3 -->
+        <div class="exercise-card">
+            <h4>Ejercicio 3: Gramática y Contexto (Completa los huecos)</h4>
+            <p>Rellena la palabra exacta para completar las oraciones:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>Jsem Carlos. A </span>
+                    <input type="text" class="ch-input-short" placeholder="..." autocomplete="off">
+                    <span>?</span>
+                    <br><small>Pista: <em>¿Y tú?</em></small>
+                    <span class="ex-solution solution-toggle">Solución: <strong>ty</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Děkuju! Praha </span>
+                    <input type="text" class="ch-input-short" placeholder="..." autocomplete="off">
+                    <span> krásné město.</span>
+                    <br><small>Pista: <em>...es... (verbo ser)</em></small>
+                    <span class="ex-solution solution-toggle">Solución: <strong>je</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Vítej v </span>
+                    <input type="text" class="ch-input-short" placeholder="..." autocomplete="off">
+                    <span>, Carlosi!</span>
+                    <br><small>Pista: <em>...en Praga (recuerda la declinación v Pra...)</em></small>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Praze</strong></span>
+                </li>
+            </ol>
+        </div>
+    </section>
+</div>
+
+<script>
+    function togglePronunciation() {
+        document.querySelectorAll('.pronunciation-text').forEach(f => f.classList.toggle('hidden'));
+    }
+    
+    function toggleTranslation() {
+        const trans = document.querySelectorAll('.spanish-block');
+        const btn = document.querySelectorAll('.btn')[1];
+        trans.forEach(f => f.classList.toggle('hidden'));
+        btn.textContent = trans[0].classList.contains('hidden') ? "Mostrar Español (Fase Pasiva)" : "Ocultar Español (Fase Activa)";
+    }
+    
+    function toggleSolutions() {
+        document.querySelectorAll('.solution-toggle').forEach(s => s.classList.toggle('hidden'));
+    }
+    
+    // Inicializar las soluciones como ocultas al cargar la página
+    document.addEventListener("DOMContentLoaded", function() {
+        // Asegurarse de que el toggle funcione correctamente desde el inicio
+        const solutions = document.querySelectorAll('.solution-toggle');
+        solutions.forEach(s => s.classList.add('hidden'));
+    });
+</script>
+</body>
+</html>

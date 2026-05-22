@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendiendo Checo · Curso Assimil para hispanohablantes</title>
+    <style>
+        :root {
+            --bg-color: #faf9f6; --container-bg: #ffffff; --text-color: #2b2b2b;
+            --accent-color: #9e1b1b; --border-color: #e2e0d9; --pronunciation-color: #616161;
+            --masculine-anim: #0d47a1; --masculine-inanim: #0288d1; --feminine: #e65100; --neutral: #2e7d32;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212; --container-bg: #1e1e1e; --text-color: #e0e0e0;
+                --accent-color: #ff5252; --border-color: #333333; --pronunciation-color: #a0a0a0;
+                --masculine-anim: #42a5f5; --masculine-inanim: #29b6f6; --feminine: #ff9800; --neutral: #66bb6a;
+            }
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Lora', Georgia, serif; line-height: 1.6; background-color: var(--bg-color); color: var(--text-color); padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 800px; width: 100%; background-color: var(--container-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid var(--accent-color); padding-bottom: 18px; }
+        h1 { margin: 0; color: var(--accent-color); font-size: 2rem; }
+        .sub-title { font-style: italic; font-size: 1.15rem; opacity: 0.8; display: block; margin-top: 4px; }
+        .intro { font-family: sans-serif; font-size: 0.95rem; color: var(--pronunciation-color); background: rgba(128,128,128,0.05); padding: 14px; border-radius: 6px; margin-top: 16px; border-left: 3px solid var(--accent-color); text-align: left; }
+
+        .block { margin-top: 32px; }
+        .block-title { font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--accent-color); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+
+        .lesson { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; text-decoration: none; color: inherit; transition: all 0.18s; }
+        a.lesson:hover { border-color: var(--accent-color); transform: translateX(3px); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+        .lesson.locked { opacity: 0.55; cursor: default; }
+        .num { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--accent-color); color: #fff; display: flex; align-items: center; justify-content: center; font-family: sans-serif; font-weight: 700; font-size: 0.95rem; }
+        .lesson.locked .num { background: var(--border-color); color: var(--pronunciation-color); }
+        .lesson-body { flex: 1; min-width: 0; }
+        .lesson-title { font-weight: 600; font-size: 1.05rem; }
+        .lesson-cz { font-family: sans-serif; font-size: 0.82rem; color: var(--pronunciation-color); font-style: italic; }
+        .badge { font-family: sans-serif; font-size: 0.72rem; padding: 2px 9px; border-radius: 20px; flex-shrink: 0; }
+        .badge.ready { background: var(--neutral); color: #fff; }
+        .badge.soon { background: rgba(128,128,128,0.12); color: var(--pronunciation-color); }
+
+        .legend { margin-top: 32px; font-family: sans-serif; font-size: 0.8rem; color: var(--pronunciation-color); display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; border-top: 1px solid var(--border-color); padding-top: 18px; }
+        .legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        .g-ma { background: var(--masculine-anim); } .g-mi { background: var(--masculine-inanim); }
+        .g-f { background: var(--feminine); } .g-n { background: var(--neutral); }
+        footer { text-align: center; margin-top: 28px; font-family: sans-serif; font-size: 0.8rem; color: var(--pronunciation-color); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Aprendiendo Checo</h1>
+        <span class="sub-title">Učíme se česky · Curso autodidacta para hispanohablantes</span>
+        <div class="intro">
+            Curso interactivo inspirado en la metodología <strong>Assimil</strong>: diálogos cotidianos,
+            pronunciación figurada en español, notas gramaticales y tres actividades de fijación por lección.
+            Los sustantivos se colorean según su género para fijarlos visualmente.
+        </div>
+    </header>
+
+    <div class="block">
+        <div class="block-title">Bloque 1 · Supervivencia</div>
+
+        <a class="lesson" href="lecci_n_1_hola_en_praga.html">
+            <span class="num">1</span>
+            <div class="lesson-body">
+                <div class="lesson-title">¡Hola en Praga!</div>
+                <div class="lesson-cz">Saludos · el verbo být (ser/estar)</div>
+            </div>
+            <span class="badge ready">Disponible</span>
+        </a>
+
+        <a class="lesson" href="lecci_n_2_de_d_nde_eres.html">
+            <span class="num">2</span>
+            <div class="lesson-body">
+                <div class="lesson-title">¿De dónde eres?</div>
+                <div class="lesson-cz">Procedencia · pronombres personales</div>
+            </div>
+            <span class="badge ready">Disponible</span>
+        </a>
+
+        <div class="lesson locked"><span class="num">3</span><div class="lesson-body"><div class="lesson-title">En la cafetería</div><div class="lesson-cz">Géneros sutiles</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">4</span><div class="lesson-body"><div class="lesson-title">Datos y números (1–5)</div><div class="lesson-cz">Fonética ch, j, š</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">5</span><div class="lesson-body"><div class="lesson-title">La familia</div><div class="lesson-cz">Posesivos (můj, tvůj)</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">6</span><div class="lesson-body"><div class="lesson-title">Gustos</div><div class="lesson-cz">mám rád vs. líbit se</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">7</span><div class="lesson-body"><div class="lesson-title">Recapitulación</div><div class="lesson-cz">být, mít</div></div><span class="badge soon">Próximamente</span></div>
+    </div>
+
+    <div class="block">
+        <div class="block-title">Bloque 2 · La ciudad</div>
+        <div class="lesson locked"><span class="num">8</span><div class="lesson-body"><div class="lesson-title">Direcciones</div><div class="lesson-cz">kde vs. kam</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">9</span><div class="lesson-body"><div class="lesson-title">En el supermercado</div><div class="lesson-cz">acusativo (caso 4)</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">10</span><div class="lesson-body"><div class="lesson-title">El tiempo y las horas</div><div class="lesson-cz">números 6–20</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">11</span><div class="lesson-body"><div class="lesson-title">Verbos en -at de rutina</div><div class="lesson-cz">la vida diaria</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">12</span><div class="lesson-body"><div class="lesson-title">Precios</div><div class="lesson-cz">kolik stojí, números grandes</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">13</span><div class="lesson-body"><div class="lesson-title">Adjetivos en el centro de Praga</div><div class="lesson-cz">-ý, -á, -é</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">14</span><div class="lesson-body"><div class="lesson-title">Recapitulación de verbos</div><div class="lesson-cz">-ovat, -at, -it</div></div><span class="badge soon">Próximamente</span></div>
+    </div>
+
+    <div class="block">
+        <div class="block-title">Bloque 3 · Vida social</div>
+        <div class="lesson locked"><span class="num">15</span><div class="lesson-body"><div class="lesson-title">Tabernas y restaurante</div><div class="lesson-cz">hospoda, la cuenta</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">16</span><div class="lesson-body"><div class="lesson-title">El futuro</div><div class="lesson-cz">budu + infinitivo</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">17</span><div class="lesson-body"><div class="lesson-title">Ocio</div><div class="lesson-cz">fonética de la 'ř'</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">18</span><div class="lesson-body"><div class="lesson-title">La negación verbal</div><div class="lesson-cz">ne-, doble negación</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">19</span><div class="lesson-body"><div class="lesson-title">Adjetivos suaves</div><div class="lesson-cz">-í</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">20</span><div class="lesson-body"><div class="lesson-title">Clima y estaciones</div><div class="lesson-cz">el tiempo atmosférico</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">21</span><div class="lesson-body"><div class="lesson-title">Recapitulación de bloque</div><div class="lesson-cz"></div></div><span class="badge soon">Próximamente</span></div>
+    </div>
+
+    <div class="block">
+        <div class="block-title">Bloque 4 · Pasado e inmersión</div>
+        <div class="lesson locked"><span class="num">22</span><div class="lesson-body"><div class="lesson-title">Pasado regular</div><div class="lesson-cz">forma -l + jsem</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">23</span><div class="lesson-body"><div class="lesson-title">Viajes</div><div class="lesson-cz">pasados irregulares (šel, měl, jedl)</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">24</span><div class="lesson-body"><div class="lesson-title">El aspecto verbal</div><div class="lesson-cz">imperfectivo vs. perfectivo</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">25</span><div class="lesson-body"><div class="lesson-title">Profesiones</div><div class="lesson-cz">el entorno laboral</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">26</span><div class="lesson-body"><div class="lesson-title">Los 7 casos (pády)</div><div class="lesson-cz">introducción conceptual</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">27</span><div class="lesson-body"><div class="lesson-title">Expresiones de cortesía</div><div class="lesson-cz">idiomáticas</div></div><span class="badge soon">Próximamente</span></div>
+        <div class="lesson locked"><span class="num">28</span><div class="lesson-body"><div class="lesson-title">Gran diálogo integrador</div><div class="lesson-cz">final del curso</div></div><span class="badge soon">Próximamente</span></div>
+    </div>
+
+    <div class="legend">
+        <span><span class="dot g-ma"></span>Masculino animado</span>
+        <span><span class="dot g-mi"></span>Masculino inanimado</span>
+        <span><span class="dot g-f"></span>Femenino</span>
+        <span><span class="dot g-n"></span>Neutro</span>
+    </div>
+
+    <footer>Hodně štěstí! · ¡Mucha suerte con tu aprendizaje!</footer>
+</div>
+</body>
+</html>
