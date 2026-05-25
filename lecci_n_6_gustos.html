@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checo Assimil - Lección 6</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --container-bg: #ffffff;
+            --text-color: #2b2b2b;
+            --accent-color: #9e1b1b;
+            --border-color: #e2e0d9;
+            --pronunciation-color: #616161;
+            --masculine-anim: #0d47a1;
+            --masculine-inanim: #0288d1;
+            --feminine: #e65100;
+            --neutral: #2e7d32;
+            --success-color: #2e7d32;
+            --error-color: #b71c1c;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --container-bg: #1e1e1e;
+                --text-color: #e0e0e0;
+                --accent-color: #ff5252;
+                --border-color: #333333;
+                --pronunciation-color: #a0a0a0;
+                --masculine-anim: #42a5f5;
+                --masculine-inanim: #29b6f6;
+                --feminine: #ff9800;
+                --neutral: #66bb6a;
+                --success-color: #4caf50;
+                --error-color: #ef5350;
+            }
+        }
+        body { font-family: 'Lora', Georgia, serif; line-height: 1.6; background-color: var(--bg-color); color: var(--text-color); padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 800px; width: 100%; background-color: var(--container-bg); padding: 35px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid var(--accent-color); padding-bottom: 20px; }
+        h1 { margin: 0; color: var(--accent-color); font-size: 2rem; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        .sub-title { font-style: italic; font-size: 1.3rem; opacity: 0.9; display: block; margin-top: 5px; }
+        .progress-badge { background-color: var(--accent-color); color: white; font-family: 'Montserrat', sans-serif; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; display: inline-block; margin-bottom: 10px; }
+        .meta-info { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-color); background: rgba(128,128,128,0.05); padding: 12px 18px; border-radius: 8px; margin-top: 15px; border-left: 4px solid var(--accent-color); text-align: left; }
+        .controls { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; font-family: 'Montserrat', sans-serif; justify-content: center; }
+        .btn { background: transparent; border: 1.5px solid var(--accent-color); color: var(--accent-color); padding: 8px 16px; border-radius: 25px; cursor: pointer; font-weight: 500; font-size: 0.85rem; transition: all 0.2s; }
+        .btn:hover { background: var(--accent-color); color: #fff; box-shadow: 0 2px 8px rgba(158, 27, 27, 0.3); }
+        .sentence-row { display: flex; padding: 16px 0; border-bottom: 1px dashed var(--border-color); }
+        .sentence-num { font-family: 'Montserrat', sans-serif; font-weight: bold; color: var(--accent-color); width: 35px; font-size: 1.1rem; }
+        .sentence-content { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; width: 100%; }
+        @media (max-width: 650px) { .sentence-content { grid-template-columns: 1fr; gap: 8px; } }
+        .czech-text { font-weight: 600; margin: 0; font-size: 1.15rem; }
+        .pronunciation-text { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--pronunciation-color); margin: 4px 0 0 0; font-style: italic; }
+        .spanish-block { margin: 0; display: flex; align-items: center; font-size: 1.05rem; }
+        .g-ma { color: var(--masculine-anim) !important; font-weight: bold; }
+        .g-mi { color: var(--masculine-inanim) !important; font-weight: bold; }
+        .g-f { color: var(--feminine) !important; font-weight: bold; }
+        .g-n { color: var(--neutral) !important; font-weight: bold; }
+        .notes-section, .exercises-section { margin-top: 40px; background: rgba(128,128,128,0.02); padding: 25px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .notes-section h3, .exercises-section h3 { margin-top: 0; color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; }
+        .note-item { margin-bottom: 16px; font-size: 1rem; }
+        .note-item strong { font-family: 'Montserrat', sans-serif; }
+        .gender-legend { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; background: rgba(128,128,128,0.05); padding: 10px; border-radius: 6px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-color { width: 12px; height: 12px; border-radius: 50%; }
+        .numbers-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; }
+        .numbers-table th, .numbers-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-color); }
+        .numbers-table th { background: rgba(158,27,27,0.06); color: var(--accent-color); }
+        .phonetic-card { background: rgba(128,128,128,0.05); border-left: 4px solid var(--accent-color); padding: 10px 14px; margin: 10px 0; border-radius: 6px; font-size: 0.95rem; }
+        .phonetic-card .ipa { font-family: 'Montserrat', sans-serif; color: var(--accent-color); font-weight: 700; }
+        .exercise-card { background: var(--container-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .exercise-card h4 { margin-top: 0; color: var(--text-color); font-family: 'Montserrat', sans-serif; font-size: 1.1rem; border-left: 4px solid var(--accent-color); padding-left: 10px; }
+        .exercise-list { padding-left: 20px; margin: 15px 0 0 0; }
+        .exercise-item { margin-bottom: 20px; font-size: 1rem; }
+        .ch-input { font-family: inherit; font-size: 1rem; padding: 6px 12px; border: 1.5px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); width: 90%; max-width: 400px; display: block; margin-top: 8px; transition: border-color 0.2s; }
+        .ch-input-short { font-family: inherit; font-size: 1rem; padding: 4px 8px; border: 1.5px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); width: 130px; text-align: center; transition: border-color 0.2s; display: inline-block; }
+        .ch-input:focus, .ch-input-short:focus { border-color: var(--accent-color); outline: none; }
+        .ex-solution { display: block; margin-top: 8px; font-size: 0.9rem; color: var(--pronunciation-color); background: rgba(128,128,128,0.05); padding: 6px 12px; border-radius: 6px; border-left: 4px solid var(--accent-color); font-style: italic; }
+        .feedback { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; margin-top: 6px; display: block; }
+        .feedback.correct { color: var(--success-color); }
+        .feedback.incorrect { color: var(--error-color); }
+        .hidden { display: none !important; }
+        .tts-btn { font-family: sans-serif; cursor: pointer; border: none; background: transparent; color: var(--accent-color); font-size: 0.95rem; padding: 0; margin-right: 6px; vertical-align: middle; line-height: 1; opacity: 0.7; transition: opacity 0.15s, transform 0.15s; }
+        .tts-btn:hover { opacity: 1; transform: scale(1.15); }
+        .tts-btn.speaking { opacity: 1; color: var(--neutral); }
+        .tts-btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+        .back-link { display: inline-block; margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--accent-color); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back-link" href="index.html">← Volver al índice</a>
+    <header>
+        <div class="progress-badge">Bloque 1: Supervivencia • Lección 6 de 28</div>
+        <h1>Lección 6: Gustos y preferencias</h1>
+        <span class="sub-title">Co máš rád?</span>
+        <div class="meta-info">
+            <strong>Objetivo principal:</strong> Expresar gustos y preferencias con las tres estructuras clave del checo: <strong>mít rád</strong> + acusativo (afecto general), <strong>líbit se</strong> + dativo (gusto visual/estético) y <strong>rád/ráda</strong> + verbo (disfrutar haciendo algo). Concordar la palabra <em>rád</em> con el género del sujeto.
+        </div>
+    </header>
+
+    <div class="controls">
+        <button class="btn" onclick="togglePronunciation()">Mostrar/Ocultar Pronunciación</button>
+        <button class="btn" onclick="toggleTranslation()">Ocultar Español (Fase Activa)</button>
+        <button class="btn" onclick="toggleSolutions()">Mostrar/Ocultar Soluciones</button>
+    </div>
+
+    <div class="gender-legend">
+        <span style="font-weight: bold; margin-right: 5px;">Guía de Géneros AFS:</span>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--masculine-anim);"></div><span class="g-ma">Masculino Animado</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--masculine-inanim);"></div><span class="g-mi">Masculino Inanimado</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--feminine);"></div><span class="g-f">Femenino</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--neutral);"></div><span class="g-n">Neutro</span></div>
+    </div>
+
+    <main class="dialogue">
+        <!-- Frase 1 -->
+        <div class="sentence-row">
+            <span class="sentence-num">1</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Tak <span class="g-ma">Carlosi</span>, jak se ti líbí <span class="g-f">Praha</span> po týdnu?</p>
+                    <p class="pronunciation-text">tak tsar-lo-si, yak se tyi lií-bií pra-ha po tiíd-nu?</p>
+                </div>
+                <p class="spanish-block">A ver Carlos, ¿qué tal te gusta Praga después de una semana?</p>
+            </div>
+        </div>
+
+        <!-- Frase 2 -->
+        <div class="sentence-row">
+            <span class="sentence-num">2</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Líbí se mi moc! <span class="g-f">Praha</span> je krásná a <span class="g-mi">Karlův most</span> je úžasný.</p>
+                    <p class="pronunciation-text">lií-bií se mi mots! pra-ha ye kraas-naa a kar-luuv most ye uu-zhas-nií</p>
+                </div>
+                <p class="spanish-block">¡Me encanta! Praga es preciosa y el Puente de Carlos es impresionante.</p>
+            </div>
+        </div>
+
+        <!-- Frase 3 -->
+        <div class="sentence-row">
+            <span class="sentence-num">3</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A co máš rád v <span class="g-f">Praze</span> nejvíc? <span class="g-n">Jídlo</span>, <span class="g-f">hudbu</span>, nebo <span class="g-mi">památky</span>?</p>
+                    <p class="pronunciation-text">a tso maash raad f pra-ze ney-viits? yiíd-lo, hud-bu, ne-bo pa-maat-ki?</p>
+                </div>
+                <p class="spanish-block">¿Y qué es lo que más te gusta de Praga? ¿La comida, la música o los monumentos?</p>
+            </div>
+        </div>
+
+        <!-- Frase 4 -->
+        <div class="sentence-row">
+            <span class="sentence-num">4</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Mám rád české <span class="g-n">pivo</span> a moc rád <span class="g-mi">koláče</span>. <span class="g-f">Káva</span> je tady taky výborná.</p>
+                    <p class="pronunciation-text">maam raad ches-kee pi-vo a mots raad ko-laa-che. kaa-va ye ta-di ta-ki vií-bor-naa</p>
+                </div>
+                <p class="spanish-block">Me gusta la cerveza checa y me encantan los pasteles. El café también es excelente aquí.</p>
+            </div>
+        </div>
+
+        <!-- Frase 5 -->
+        <div class="sentence-row">
+            <span class="sentence-num">5</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text"><span class="g-ma">Lucas</span> má taky rád <span class="g-n">pivo</span>, viď? On je <span class="g-ma">Francouz</span>, ale miluje českou <span class="g-f">Plzeň</span>.</p>
+                    <p class="pronunciation-text">lu-kas maa ta-ki raad pi-vo, vidy? on ye fran-tsouz, a-le mi-lu-ye ches-kou pl-zeny</p>
+                </div>
+                <p class="spanish-block">A Lucas también le gusta la cerveza, ¿verdad? Es francés, pero adora la Pilsen checa.</p>
+            </div>
+        </div>
+
+        <!-- Frase 6 -->
+        <div class="sentence-row">
+            <span class="sentence-num">6</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Přesně tak. A co <span class="g-f">Sofia</span>? Co má ráda?</p>
+                    <p class="pronunciation-text">przhes-nye tak. a tso so-fi-ya? tso maa raa-da?</p>
+                </div>
+                <p class="spanish-block">Exacto. ¿Y Sofía? ¿Qué le gusta a ella?</p>
+            </div>
+        </div>
+
+        <!-- Frase 7 -->
+        <div class="sentence-row">
+            <span class="sentence-num">7</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text"><span class="g-f">Sofia</span> má ráda <span class="g-f">hudbu</span> a <span class="g-n">divadlo</span>. Ráda chodí do <span class="g-n">Národního divadla</span>.</p>
+                    <p class="pronunciation-text">so-fi-ya maa raa-da hud-bu a dyi-vad-lo. raa-da kho-dyii do naa-rod-nyií-ho dyi-vad-la</p>
+                </div>
+                <p class="spanish-block">A Sofía le gusta la música y el teatro. Le encanta ir al Teatro Nacional.</p>
+            </div>
+        </div>
+
+        <!-- Frase 8 -->
+        <div class="sentence-row">
+            <span class="sentence-num">8</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Aha! A líbí se jí česká <span class="g-f">hudba</span>? Třeba <span class="g-ma">Smetana</span> nebo <span class="g-ma">Dvořák</span>?</p>
+                    <p class="pronunciation-text">a-ha! a lií-bií se yií ches-kaa hud-ba? trzhe-ba sme-ta-na ne-bo dvo-rzhaak?</p>
+                </div>
+                <p class="spanish-block">¡Ah! ¿Y le gusta la música checa? ¿Como Smetana o Dvořák?</p>
+            </div>
+        </div>
+
+        <!-- Frase 9 -->
+        <div class="sentence-row">
+            <span class="sentence-num">9</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Líbí se jí moc! Hlavně <span class="g-f">Má vlast</span>. Ale nemá ráda <span class="g-mi">knedlíky</span>.</p>
+                    <p class="pronunciation-text">lií-bií se yií mots! hlav-nye maa vlast. a-le ne-maa raa-da kned-lií-ki</p>
+                </div>
+                <p class="spanish-block">¡Le encanta! Sobre todo "Mi patria". Pero no le gustan los knedlíky.</p>
+            </div>
+        </div>
+
+        <!-- Frase 10 -->
+        <div class="sentence-row">
+            <span class="sentence-num">10</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A ty, <span class="g-f">Jano</span>, co děláš ráda ve <span class="g-mi">volném čase</span>?</p>
+                    <p class="pronunciation-text">a ti, ya-no, tso dye-laash raa-da ve vol-neem cha-se?</p>
+                </div>
+                <p class="spanish-block">Y tú, Jana, ¿qué te gusta hacer en tu tiempo libre?</p>
+            </div>
+        </div>
+
+        <!-- Frase 11 -->
+        <div class="sentence-row">
+            <span class="sentence-num">11</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ráda čtu <span class="g-f">knihy</span> a ráda vařím. Můj <span class="g-ma">manžel</span> <span class="g-ma">Jakub</span> rád sportuje.</p>
+                    <p class="pronunciation-text">raa-da chtu kni-hi a raa-da va-rzhiím. muuy man-zhel ya-kub raad sport-u-ye</p>
+                </div>
+                <p class="spanish-block">Me gusta leer libros y cocinar. A mi marido Jakub le gusta hacer deporte.</p>
+            </div>
+        </div>
+
+        <!-- Frase 12 -->
+        <div class="sentence-row">
+            <span class="sentence-num">12</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A <span class="g-n">děti</span>? Mají rády <span class="g-f">školu</span>?</p>
+                    <p class="pronunciation-text">a dye-tyi? ma-yií raa-di shko-lu?</p>
+                </div>
+                <p class="spanish-block">¿Y los niños? ¿Les gusta la escuela?</p>
+            </div>
+        </div>
+
+        <!-- Frase 13 -->
+        <div class="sentence-row">
+            <span class="sentence-num">13</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text"><span class="g-ma">Adam</span> má rád <span class="g-mi">fotbal</span>, ale <span class="g-f">Eva</span> má radši <span class="g-f">hudbu</span> a <span class="g-mi">tanec</span>.</p>
+                    <p class="pronunciation-text">a-dam maa raad fot-bal, a-le e-va maa rad-shi hud-bu a ta-nets</p>
+                </div>
+                <p class="spanish-block">A Adam le gusta el fútbol, pero Eva prefiere la música y el baile.</p>
+            </div>
+        </div>
+
+        <!-- Frase 14 -->
+        <div class="sentence-row">
+            <span class="sentence-num">14</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">U nás v <span class="g-n">Španělsku</span> mají všichni rádi <span class="g-mi">fotbal</span>. A <span class="g-f">flamenco</span> taky.</p>
+                    <p class="pronunciation-text">u naas ve shpa-nyel-sku ma-yií fshich-ni raa-dyi fot-bal. a fla-men-ko ta-ki</p>
+                </div>
+                <p class="spanish-block">En España todo el mundo adora el fútbol. Y el flamenco también.</p>
+            </div>
+        </div>
+
+        <!-- Frase 15 -->
+        <div class="sentence-row">
+            <span class="sentence-num">15</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Co nemáš rád, <span class="g-ma">Carlosi</span>? Něco musíš mít nerad!</p>
+                    <p class="pronunciation-text">tso ne-maash raad, tsar-lo-si? nye-tso mu-siísh miít ne-rad!</p>
+                </div>
+                <p class="spanish-block">¿Qué no te gusta, Carlos? ¡Algo tienes que detestar!</p>
+            </div>
+        </div>
+
+        <!-- Frase 16 -->
+        <div class="sentence-row">
+            <span class="sentence-num">16</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Nemám rád <span class="g-f">zimu</span> a nelíbí se mi <span class="g-mi">déšť</span>. V <span class="g-mi">Madridu</span> je vždycky <span class="g-n">slunce</span>.</p>
+                    <p class="pronunciation-text">ne-maam raad zi-mu a ne-lií-bií se mi dyeeshty. f ma-dri-du ye vzhdits-ki slun-tse</p>
+                </div>
+                <p class="spanish-block">No me gusta el frío y no me gusta la lluvia. En Madrid siempre hay sol.</p>
+            </div>
+        </div>
+
+        <!-- Frase 17 -->
+        <div class="sentence-row">
+            <span class="sentence-num">17</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Chápu tě. Ale <span class="g-f">zima</span> v <span class="g-f">Praze</span> je krásná — <span class="g-ma">vánoční trh</span> miluje každý!</p>
+                    <p class="pronunciation-text">khaa-pu tye. a-le zi-ma f pra-ze ye kraas-naa — vaa-noch-nyií tr-h mi-lu-ye kazh-dií</p>
+                </div>
+                <p class="spanish-block">Te entiendo. Pero el invierno en Praga es precioso — ¡el mercado navideño le encanta a todo el mundo!</p>
+            </div>
+        </div>
+
+        <!-- Frase 18 -->
+        <div class="sentence-row">
+            <span class="sentence-num">18</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Tak na to se těším! Dáme si ještě jedno <span class="g-n">pivo</span> na <span class="g-n">zdraví</span>?</p>
+                    <p class="pronunciation-text">tak na to se tye-shiím! daa-me si yesh-tye yed-no pi-vo na zdra-vií?</p>
+                </div>
+                <p class="spanish-block">¡Entonces lo estoy deseando! ¿Nos tomamos otra cerveza para brindar?</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="notes-section">
+        <h3>Notas de la Lección</h3>
+
+        <div class="note-item">
+            <strong>1. Las tres estructuras de "gustar" en checo:</strong> El español usa "gustar" para todo, pero el checo distingue tres situaciones distintas. Apréndelas como tres herramientas separadas:
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Estructura</th><th>Uso</th><th>Ejemplo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>mít rád/ráda</strong> + acusativo</td><td>Afecto duradero por algo o alguien</td><td>Mám rád <span class="g-n">pivo</span>. (Me gusta la cerveza, en general)</td></tr>
+                    <tr><td><strong>líbit se</strong> + dativo</td><td>Gusto estético/visual, primera impresión</td><td>Líbí se mi <span class="g-f">Praha</span>. (Praga me gusta — me parece bonita)</td></tr>
+                    <tr><td><strong>rád/ráda</strong> + verbo conjugado</td><td>Disfrutar haciendo una acción</td><td>Ráda čtu. (Me gusta leer / Leo con gusto)</td></tr>
+                </tbody>
+            </table>
+            Compara: <em>Mám rád</em> <span class="g-f">hudbu</span> (me gusta la música) vs. <em>Líbí se mi ta</em> <span class="g-f">písnička</span> (esa canción me suena bien ahora) vs. <em>Rád</em> poslouchám (me gusta escuchar/escucho con gusto).
+        </div>
+
+        <div class="note-item">
+            <strong>2. Concordancia de <em>rád</em> con el sujeto:</strong> La palabra <em>rád</em> es en realidad un adjetivo corto y CONCUERDA con el género y número del sujeto:
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Sujeto</th><th>Forma</th><th>Ejemplo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>masc. sg. (já, ty, on)</td><td><strong>rád</strong></td><td>Carlos má <strong>rád</strong> pivo.</td></tr>
+                    <tr><td>fem. sg. (já, ty, ona)</td><td><strong>ráda</strong></td><td>Sofia má <strong>ráda</strong> hudbu.</td></tr>
+                    <tr><td>neutro sg.</td><td><strong>rádo</strong></td><td>To dítě má <strong>rádo</strong> mléko.</td></tr>
+                    <tr><td>plural masc. anim. (oni)</td><td><strong>rádi</strong></td><td>Mají <strong>rádi</strong> fotbal.</td></tr>
+                    <tr><td>plural fem./neutro (ony, ona)</td><td><strong>rády</strong></td><td>Děti mají <strong>rády</strong> školu.</td></tr>
+                </tbody>
+            </table>
+            Una mujer dice <em>Mám <strong>ráda</strong></em>, un hombre dice <em>Mám <strong>rád</strong></em>. ¡No lo olvides!
+        </div>
+
+        <div class="note-item">
+            <strong>3. Conjugación rápida de <em>líbit se</em> (gustar visualmente):</strong> Este verbo funciona como en español "gustar" — la cosa que gusta es el sujeto, la persona va en dativo (a quien le gusta).
+            <ul>
+                <li><strong>Líbí se mi</strong> Praha. → Praga me gusta (a mí).</li>
+                <li><strong>Líbí se ti</strong> ta kniha? → ¿Te gusta ese libro?</li>
+                <li><strong>Líbí se mu / jí</strong> hudba. → A él / a ella le gusta la música.</li>
+                <li><strong>Líbí se nám / vám</strong> Karlův most. → Nos / os gusta el Puente de Carlos.</li>
+                <li><strong>Líbí se jim</strong> Praha. → A ellos les gusta Praga.</li>
+                <li>Plural: <strong>Líbí se mi</strong> <em>knedlíky</em> → me gustan los knedlíky (el verbo cambia a "líbí se" si la cosa es plural, pero la 3ª persona del verbo coincide).</li>
+            </ul>
+            Para negar: <strong>Nelíbí se mi déšť</strong> (frase 16). Para reforzar: <strong>moc se mi líbí</strong> (me gusta mucho).
+        </div>
+
+        <div class="note-item">
+            <strong>4. Acusativo (caso 4) — recordatorio expandido:</strong> Cuando algo es "objeto de afecto" con <em>mít rád</em>, va en acusativo. Para sustantivos femeninos en <em>-a</em>: la -a final → <strong>-u</strong> (káva → kávu, hudba → hudbu, škola → školu). Para masculinos inanimados y neutros: <strong>no cambia</strong> (pivo → pivo, fotbal → fotbal, čaj → čaj). Para masculinos animados: <strong>añade -a</strong> (bratr → bratra). Volveremos a esto en la lección 9.
+        </div>
+
+        <div class="note-item">
+            <strong>5. Vocabulario nuevo de gustos y ocio:</strong>
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Checo</th><th>Pronunciación</th><th>Español</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="g-f">kniha</span> / číst</td><td>kni-ha / chiíst</td><td>libro / leer</td></tr>
+                    <tr><td><span class="g-f">hudba</span> / poslouchat</td><td>hud-ba / po-slou-khat</td><td>música / escuchar</td></tr>
+                    <tr><td><span class="g-n">divadlo</span></td><td>dyi-vad-lo</td><td>teatro</td></tr>
+                    <tr><td><span class="g-n">kino</span></td><td>ki-no</td><td>cine</td></tr>
+                    <tr><td><span class="g-mi">fotbal</span> / <span class="g-mi">sport</span></td><td>fot-bal / sport</td><td>fútbol / deporte</td></tr>
+                    <tr><td><span class="g-mi">tanec</span> / tančit</td><td>ta-nets / tan-chit</td><td>baile / bailar</td></tr>
+                    <tr><td>vařit</td><td>va-rzhit</td><td>cocinar</td></tr>
+                    <tr><td>cestovat</td><td>tses-to-vat</td><td>viajar</td></tr>
+                    <tr><td>milovat</td><td>mi-lo-vat</td><td>amar (más fuerte que <em>mít rád</em>)</td></tr>
+                    <tr><td>mít radši</td><td>miít rad-shi</td><td>preferir (lit. "tener más a gusto")</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note-item">
+            <strong>6. Tres preguntas de oro para hacer amigos:</strong>
+            <ul>
+                <li><strong>Co máš rád/ráda?</strong> — ¿Qué te gusta? (frase 3)</li>
+                <li><strong>Líbí se ti...?</strong> — ¿Te gusta...? (frase 8)</li>
+                <li><strong>Co děláš rád/ráda ve volném čase?</strong> — ¿Qué te gusta hacer en tu tiempo libre? (frase 10)</li>
+            </ul>
+        </div>
+
+        <div class="note-item">
+            <strong>7. Recuerda de lecciones anteriores:</strong>
+            <ul>
+                <li><strong>mít rád</strong> ya apareció en L3 (frase 9: <em>nemám rád studenou kávu</em>; frase 11: <em>Lucas má rád české pivo</em>). Ahora lo formalizas con su gemelo <em>líbit se</em>.</li>
+                <li><strong>Posesivos</strong> de L5: můj manžel, naše rodina, jeho děti, její písnička.</li>
+                <li><strong>Familia</strong> de L5 (Adam, Eva, Jakub) reaparece para mostrar gustos por persona.</li>
+                <li><strong>Vocativo</strong> de L1/L2: <em>Jano</em> (frase 10), <em>Carlosi</em> (frase 1).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="exercises-section">
+        <h3>Actividades de Fijación</h3>
+
+        <!-- EJERCICIO 1 -->
+        <div class="exercise-card">
+            <h4>Ejercicio 1: Comprensión Pasiva</h4>
+            <p>Lee y traduce mentalmente. Identifica si la frase usa <em>mít rád</em>, <em>líbit se</em> o <em>rád + verbo</em>:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span><span class="g-ma">Carlos</span> má rád české <span class="g-n">pivo</span>, ale <span class="g-f">Sofia</span> má raději <span class="g-f">kávu</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: A Carlos le gusta la cerveza checa, pero Sofía prefiere el café.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Líbí se mi <span class="g-f">Praha</span> a moc se mi líbí <span class="g-mi">Karlův most</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Me gusta Praga y me gusta mucho el Puente de Carlos.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Moje <span class="g-f">babička</span> ráda vaří a můj <span class="g-ma">dědeček</span> rád sportuje.</span>
+                    <span class="ex-solution solution-toggle">Traducción: A mi abuela le gusta cocinar y a mi abuelo le gusta hacer deporte.</span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-n">Děti</span> mají rády <span class="g-n">divadlo</span>, ale jejich <span class="g-ma">tatínek</span> má radši <span class="g-mi">fotbal</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: A los niños les gusta el teatro, pero a su papá le gusta más el fútbol.</span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-ma">Lucas</span>, líbí se ti česká <span class="g-f">hudba</span>? Mám rád <span class="g-ma">Dvořáka</span>!</span>
+                    <span class="ex-solution solution-toggle">Traducción: Lucas, ¿te gusta la música checa? ¡Me gusta Dvořák!</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Nelíbí se mi <span class="g-mi">déšť</span> a nemám rád <span class="g-f">zimu</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: No me gusta la lluvia y no me gusta el frío.</span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- EJERCICIO 2 -->
+        <div class="exercise-card" id="ex2">
+            <h4>Ejercicio 2: Traducción Activa (Escribe en Checo)</h4>
+            <p>Elige cuidadosamente entre <em>mít rád / líbit se / rád+verbo</em>. Se aceptan respuestas sin acentos:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>Me gusta la cerveza checa. (afecto duradero, hablante masculino)</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 0)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-0" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Mám rád české pivo.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Me gusta Praga. (impresión estética)</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 1)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-1" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Líbí se mi Praha.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Me gusta leer. (hablante femenina)</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 2)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-2" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Ráda čtu.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>¿Te gusta la música checa?</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 3)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-3" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Líbí se ti česká hudba?</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>A Sofía le gusta el teatro pero no le gustan los knedlíky.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 4)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-4" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Sofia má ráda divadlo, ale nemá ráda knedlíky.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>A los niños les gusta el fútbol.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 5)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-5" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Děti mají rády fotbal.</strong></span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- EJERCICIO 3 -->
+        <div class="exercise-card" id="ex3">
+            <h4>Ejercicio 3: Gramática y Contexto (Completa los huecos)</h4>
+            <p>Rellena con la forma correcta de <em>rád</em>, el pronombre dativo o el verbo:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span><span class="g-f">Sofia</span> má </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 0)" placeholder="..." autocomplete="off"><span> <span class="g-f">hudbu</span>.</span><br>
+                    <small>Pista: <em>"A Sofía le gusta la música" — sujeto femenino → forma fem. de rád</em></small>
+                    <span id="feedback-ex3-0" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>ráda</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Líbí se </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 1)" placeholder="..." autocomplete="off"><span> <span class="g-f">Praha</span>?</span><br>
+                    <small>Pista: <em>"¿Te gusta Praga?" — dativo de tú</em></small>
+                    <span id="feedback-ex3-1" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>ti</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-n">Děti</span> mají </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 2)" placeholder="..." autocomplete="off"><span> <span class="g-f">školu</span>.</span><br>
+                    <small>Pista: <em>"A los niños les gusta la escuela" — sujeto neutro plural → forma rád plural fem./n.</em></small>
+                    <span id="feedback-ex3-2" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>rády</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-ma">Carlos</span> a <span class="g-ma">Lucas</span> mají </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 3)" placeholder="..." autocomplete="off"><span> české <span class="g-n">pivo</span>.</span><br>
+                    <small>Pista: <em>"A Carlos y Lucas les gusta la cerveza" — sujeto masc. anim. plural</em></small>
+                    <span id="feedback-ex3-3" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>rádi</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span></span><input type="text" class="ch-input-short" oninput="validateEx3(this, 4)" placeholder="..." autocomplete="off"><span> se mi <span class="g-mi">déšť</span>.</span><br>
+                    <small>Pista: <em>"No me gusta la lluvia" — negación de líbí se</em></small>
+                    <span id="feedback-ex3-4" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Nelíbí</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-f">Jana</span> ráda </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 5)" placeholder="..." autocomplete="off"><span>.</span><br>
+                    <small>Pista: <em>"A Jana le gusta cocinar" — verbo "vařit" en 3ª pers. sg.</em></small>
+                    <span id="feedback-ex3-5" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>vaří</strong></span>
+                </li>
+            </ol>
+        </div>
+    </section>
+</div>
+
+<script>
+    function togglePronunciation() {
+        document.querySelectorAll('.pronunciation-text').forEach(f => f.classList.toggle('hidden'));
+    }
+
+    function toggleTranslation() {
+        const trans = document.querySelectorAll('.spanish-block');
+        const btn = document.querySelectorAll('.btn')[1];
+        trans.forEach(f => f.classList.toggle('hidden'));
+        btn.textContent = trans[0].classList.contains('hidden') ? "Mostrar Español (Fase Pasiva)" : "Ocultar Español (Fase Activa)";
+    }
+
+    function toggleSolutions() {
+        document.querySelectorAll('.solution-toggle').forEach(s => s.classList.toggle('hidden'));
+    }
+
+    function cleanText(text) {
+        return text.trim().toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?¿¡]/g,"").replace(/\s+/g, " ");
+    }
+
+    function stripDiacritics(text) {
+        return text.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+
+    const answersEx2Strict = [
+        "mám rád české pivo.",
+        "líbí se mi praha.",
+        "ráda čtu.",
+        "líbí se ti česká hudba?",
+        "sofia má ráda divadlo, ale nemá ráda knedlíky.",
+        "děti mají rády fotbal."
+    ];
+
+    function validateEx2(input, index) {
+        const val = cleanText(input.value);
+        const feedbackEl = document.getElementById(`feedback-ex2-${index}`);
+        const strictClean = cleanText(answersEx2Strict[index]);
+        const looseClean = stripDiacritics(strictClean);
+        const userLoose = stripDiacritics(val);
+
+        if (val === "") {
+            feedbackEl.textContent = "";
+            input.style.borderColor = "var(--border-color)";
+            return;
+        }
+
+        if (val === strictClean) {
+            feedbackEl.textContent = "✓ ¡Perfecto! Excelente ortografía.";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else if (userLoose === looseClean) {
+            feedbackEl.textContent = "✓ ¡Correcto! Intenta usar los acentos correctos (á, ě, š, ř, í).";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else {
+            feedbackEl.textContent = "✗ Sigue intentándolo...";
+            feedbackEl.className = "feedback incorrect";
+            input.style.borderColor = "var(--error-color)";
+        }
+    }
+
+    const answersEx3 = [
+        ["ráda", "rada"],
+        ["ti"],
+        ["rády", "rady"],
+        ["rádi", "radi"],
+        ["nelíbí", "nelibi"],
+        ["vaří", "vari"]
+    ];
+
+    function validateEx3(input, index) {
+        const val = cleanText(input.value);
+        const feedbackEl = document.getElementById(`feedback-ex3-${index}`);
+
+        if (val === "") {
+            feedbackEl.textContent = "";
+            input.style.borderColor = "var(--border-color)";
+            return;
+        }
+
+        const accepted = answersEx3[index].map(a => cleanText(a));
+        if (accepted.includes(val) || accepted.includes(stripDiacritics(val))) {
+            feedbackEl.textContent = "✓";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else {
+            feedbackEl.textContent = "✗";
+            feedbackEl.className = "feedback incorrect";
+            input.style.borderColor = "var(--error-color)";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        toggleSolutions();
+    });
+</script>
+
+<!-- Pronunciación (Text-to-Speech del navegador) -->
+<script>
+(function () {
+    var synth = window.speechSynthesis;
+    var supported = !!synth;
+    var csVoice = null;
+    function pickVoice() {
+        if (!supported) return;
+        var voices = synth.getVoices();
+        csVoice = voices.find(function (v) { return /^cs(\b|[-_])/i.test(v.lang); })
+               || voices.find(function (v) { return /czech|česk/i.test(v.name); }) || null;
+    }
+    if (supported) {
+        pickVoice();
+        if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = pickVoice;
+    }
+    function speak(text, btn) {
+        if (!supported) return;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'cs-CZ';
+        if (csVoice) u.voice = csVoice;
+        u.rate = 0.9;
+        u.onstart = function () { btn.classList.add('speaking'); };
+        u.onend = u.onerror = function () { btn.classList.remove('speaking'); };
+        synth.speak(u);
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.czech-text').forEach(function (el) {
+            var text = el.textContent.trim();
+            if (!text) return;
+            var btn = document.createElement('button');
+            btn.className = 'tts-btn';
+            btn.type = 'button';
+            btn.setAttribute('aria-label', 'Reproducir pronunciación');
+            btn.title = supported ? 'Escuchar pronunciación' : 'Tu navegador no soporta síntesis de voz';
+            btn.textContent = '🔊';
+            if (!supported) btn.disabled = true;
+            btn.addEventListener('click', function () { speak(text, btn); });
+            el.insertBefore(btn, el.firstChild);
+        });
+    });
+})();
+</script>
+</body>
+</html>

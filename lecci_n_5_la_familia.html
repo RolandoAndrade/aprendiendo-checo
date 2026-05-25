@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checo Assimil - Lección 5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --container-bg: #ffffff;
+            --text-color: #2b2b2b;
+            --accent-color: #9e1b1b;
+            --border-color: #e2e0d9;
+            --pronunciation-color: #616161;
+            --masculine-anim: #0d47a1;
+            --masculine-inanim: #0288d1;
+            --feminine: #e65100;
+            --neutral: #2e7d32;
+            --success-color: #2e7d32;
+            --error-color: #b71c1c;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --container-bg: #1e1e1e;
+                --text-color: #e0e0e0;
+                --accent-color: #ff5252;
+                --border-color: #333333;
+                --pronunciation-color: #a0a0a0;
+                --masculine-anim: #42a5f5;
+                --masculine-inanim: #29b6f6;
+                --feminine: #ff9800;
+                --neutral: #66bb6a;
+                --success-color: #4caf50;
+                --error-color: #ef5350;
+            }
+        }
+        body {
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: var(--container-bg);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 20px;
+        }
+        h1 {
+            margin: 0;
+            color: var(--accent-color);
+            font-size: 2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .sub-title {
+            font-style: italic;
+            font-size: 1.3rem;
+            opacity: 0.9;
+            display: block;
+            margin-top: 5px;
+        }
+        .progress-badge {
+            background-color: var(--accent-color);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .meta-info {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            background: rgba(128,128,128,0.05);
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--accent-color);
+            text-align: left;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            font-family: 'Montserrat', sans-serif;
+            justify-content: center;
+        }
+        .btn {
+            background: transparent;
+            border: 1.5px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(158, 27, 27, 0.3);
+        }
+        .sentence-row {
+            display: flex;
+            padding: 16px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .sentence-num {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            color: var(--accent-color);
+            width: 35px;
+            font-size: 1.1rem;
+        }
+        .sentence-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+        }
+        @media (max-width: 650px) {
+            .sentence-content {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+        .czech-text {
+            font-weight: 600;
+            margin: 0;
+            font-size: 1.15rem;
+        }
+        .pronunciation-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: var(--pronunciation-color);
+            margin: 4px 0 0 0;
+            font-style: italic;
+        }
+        .spanish-block {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+        .g-ma { color: var(--masculine-anim) !important; font-weight: bold; }
+        .g-mi { color: var(--masculine-inanim) !important; font-weight: bold; }
+        .g-f { color: var(--feminine) !important; font-weight: bold; }
+        .g-n { color: var(--neutral) !important; font-weight: bold; }
+        .notes-section, .exercises-section {
+            margin-top: 40px;
+            background: rgba(128,128,128,0.02);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .notes-section h3, .exercises-section h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        .note-item {
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .note-item strong {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .gender-legend {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            background: rgba(128,128,128,0.05);
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .numbers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+        }
+        .numbers-table th, .numbers-table td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .numbers-table th {
+            background: rgba(158,27,27,0.06);
+            color: var(--accent-color);
+        }
+        .phonetic-card {
+            background: rgba(128,128,128,0.05);
+            border-left: 4px solid var(--accent-color);
+            padding: 10px 14px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        .phonetic-card .ipa {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        .exercise-card {
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .exercise-card h4 {
+            margin-top: 0;
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+        .exercise-list {
+            padding-left: 20px;
+            margin: 15px 0 0 0;
+        }
+        .exercise-item {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .ch-input {
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 6px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            width: 90%;
+            max-width: 400px;
+            display: block;
+            margin-top: 8px;
+            transition: border-color 0.2s;
+        }
+        .ch-input-short {
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 4px 8px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            width: 130px;
+            text-align: center;
+            transition: border-color 0.2s;
+            display: inline-block;
+        }
+        .ch-input:focus, .ch-input-short:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+        .ex-solution {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--pronunciation-color);
+            background: rgba(128,128,128,0.05);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+            font-style: italic;
+        }
+        .feedback {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 6px;
+            display: block;
+        }
+        .feedback.correct { color: var(--success-color); }
+        .feedback.incorrect { color: var(--error-color); }
+        .hidden { display: none !important; }
+        .tts-btn { font-family: sans-serif; cursor: pointer; border: none; background: transparent; color: var(--accent-color); font-size: 0.95rem; padding: 0; margin-right: 6px; vertical-align: middle; line-height: 1; opacity: 0.7; transition: opacity 0.15s, transform 0.15s; }
+        .tts-btn:hover { opacity: 1; transform: scale(1.15); }
+        .tts-btn.speaking { opacity: 1; color: var(--neutral); }
+        .tts-btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+        .back-link { display: inline-block; margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--accent-color); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back-link" href="index.html">← Volver al índice</a>
+    <header>
+        <div class="progress-badge">Bloque 1: Supervivencia • Lección 5 de 28</div>
+        <h1>Lección 5: La familia</h1>
+        <span class="sub-title">Rodina</span>
+        <div class="meta-info">
+            <strong>Objetivo principal:</strong> Hablar de la familia (padres, hermanos, abuelos, hijos), aprender los pronombres posesivos <em>můj / tvůj / jeho / její / náš / váš / jejich</em> y aplicarlos según el género del sustantivo poseído.
+        </div>
+    </header>
+
+    <div class="controls">
+        <button class="btn" onclick="togglePronunciation()">Mostrar/Ocultar Pronunciación</button>
+        <button class="btn" onclick="toggleTranslation()">Ocultar Español (Fase Activa)</button>
+        <button class="btn" onclick="toggleSolutions()">Mostrar/Ocultar Soluciones</button>
+    </div>
+
+    <div class="gender-legend">
+        <span style="font-weight: bold; margin-right: 5px;">Guía de Géneros AFS:</span>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--masculine-anim);"></div>
+            <span class="g-ma">Masculino Animado</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--masculine-inanim);"></div>
+            <span class="g-mi">Masculino Inanimado</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--feminine);"></div>
+            <span class="g-f">Femenino</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--neutral);"></div>
+            <span class="g-n">Neutro</span>
+        </div>
+    </div>
+
+    <main class="dialogue">
+        <!-- Frase 1 -->
+        <div class="sentence-row">
+            <span class="sentence-num">1</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ahoj <span class="g-ma">Carlosi</span>! Tady v <span class="g-f">kavárně</span> ti ukážu jednu <span class="g-f">fotku</span> mojí <span class="g-f">rodiny</span>.</p>
+                    <p class="pronunciation-text">a-hoy tsar-lo-si! ta-di f ka-vaar-nye tyi u-kaa-zhu yed-nu fot-ku mo-yií ro-di-ni</p>
+                </div>
+                <p class="spanish-block">¡Hola Carlos! Aquí en la cafetería te enseño una foto de mi familia.</p>
+            </div>
+        </div>
+
+        <!-- Frase 2 -->
+        <div class="sentence-row">
+            <span class="sentence-num">2</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Hezká <span class="g-f">fotka</span>! Kdo je ten <span class="g-ma">pán</span> a ta <span class="g-f">paní</span>?</p>
+                    <p class="pronunciation-text">hes-kaa fot-ka! kdo ye ten paan a ta pa-nyii?</p>
+                </div>
+                <p class="spanish-block">¡Linda foto! ¿Quién es ese señor y esa señora?</p>
+            </div>
+        </div>
+
+        <!-- Frase 3 -->
+        <div class="sentence-row">
+            <span class="sentence-num">3</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">To je můj <span class="g-ma">tatínek</span> a moje <span class="g-f">maminka</span>. Jsou z <span class="g-f">Olomouce</span>.</p>
+                    <p class="pronunciation-text">to ye muuy ta-tyií-nek a mo-ye ma-min-ka. ysou s o-lo-mou-tse</p>
+                </div>
+                <p class="spanish-block">Es mi papá y mi mamá. Son de Olomouc.</p>
+            </div>
+        </div>
+
+        <!-- Frase 4 -->
+        <div class="sentence-row">
+            <span class="sentence-num">4</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A ta <span class="g-f">holčička</span>? Je to tvoje <span class="g-f">sestra</span>?</p>
+                    <p class="pronunciation-text">a ta hol-chich-ka? ye to tvo-ye ses-tra?</p>
+                </div>
+                <p class="spanish-block">¿Y esa niña? ¿Es tu hermana?</p>
+            </div>
+        </div>
+
+        <!-- Frase 5 -->
+        <div class="sentence-row">
+            <span class="sentence-num">5</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ano, to je moje <span class="g-f">sestra</span> <span class="g-f">Lenka</span>. Je jí pět <span class="g-mi">let</span>.</p>
+                    <p class="pronunciation-text">a-no, to ye mo-ye ses-tra len-ka. ye yií pyet let</p>
+                </div>
+                <p class="spanish-block">Sí, es mi hermana Lenka. Tiene cinco años.</p>
+            </div>
+        </div>
+
+        <!-- Frase 6 -->
+        <div class="sentence-row">
+            <span class="sentence-num">6</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Máš také <span class="g-ma">bratra</span>? Jak se jmenuje?</p>
+                    <p class="pronunciation-text">maash ta-kee bra-tra? yak se yme-nu-ye?</p>
+                </div>
+                <p class="spanish-block">¿Tienes también un hermano? ¿Cómo se llama?</p>
+            </div>
+        </div>
+
+        <!-- Frase 7 -->
+        <div class="sentence-row">
+            <span class="sentence-num">7</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Mám dva <span class="g-ma">bratry</span>: <span class="g-ma">Petra</span> a <span class="g-ma">Tomáše</span>. Jsou starší než já.</p>
+                    <p class="pronunciation-text">maam dva bra-tri: pe-tra a to-maa-she. ysou star-shií nyesh yaa</p>
+                </div>
+                <p class="spanish-block">Tengo dos hermanos: Petr y Tomáš. Son mayores que yo.</p>
+            </div>
+        </div>
+
+        <!-- Frase 8 -->
+        <div class="sentence-row">
+            <span class="sentence-num">8</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A kdo je ten starý <span class="g-ma">pán</span> vedle tvého <span class="g-ma">tatínka</span>?</p>
+                    <p class="pronunciation-text">a kdo ye ten sta-rií paan ved-le tvee-ho ta-tyiín-ka?</p>
+                </div>
+                <p class="spanish-block">¿Y quién es ese señor mayor al lado de tu papá?</p>
+            </div>
+        </div>
+
+        <!-- Frase 9 -->
+        <div class="sentence-row">
+            <span class="sentence-num">9</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">To je můj <span class="g-ma">dědeček</span>. Jeho <span class="g-f">žena</span>, moje <span class="g-f">babička</span>, bohužel už nežije.</p>
+                    <p class="pronunciation-text">to ye muuy dye-de-chek. ye-ho zhe-na, mo-ye ba-bich-ka, bo-hu-zhel ush ne-zhi-ye</p>
+                </div>
+                <p class="spanish-block">Es mi abuelo. Su esposa, mi abuela, lamentablemente ya no vive.</p>
+            </div>
+        </div>
+
+        <!-- Frase 10 -->
+        <div class="sentence-row">
+            <span class="sentence-num">10</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">To je <span class="g-f">škoda</span>. A ty, máš <span class="g-f">přítelkyni</span> nebo <span class="g-f">manželku</span>?</p>
+                    <p class="pronunciation-text">to ye shko-da. a ti, maash przhií-tel-ki-nyi ne-bo man-zhel-ku?</p>
+                </div>
+                <p class="spanish-block">Qué pena. ¿Y tú, tienes novia o esposa?</p>
+            </div>
+        </div>
+
+        <!-- Frase 11 -->
+        <div class="sentence-row">
+            <span class="sentence-num">11</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ne, ještě nejsem <span class="g-ma">ženatý</span>. Moje <span class="g-f">rodina</span> je v <span class="g-mi">Madridu</span>. A ty, jsi <span class="g-f">vdaná</span>?</p>
+                    <p class="pronunciation-text">ne, yesh-tye ney-sem zhe-na-tií. mo-ye ro-dyi-na ye v ma-dri-du. a ti, ysi vda-naa?</p>
+                </div>
+                <p class="spanish-block">No, todavía no estoy casado. Mi familia está en Madrid. ¿Y tú, estás casada?</p>
+            </div>
+        </div>
+
+        <!-- Frase 12 -->
+        <div class="sentence-row">
+            <span class="sentence-num">12</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ano, jsem <span class="g-f">vdaná</span>. Můj <span class="g-ma">manžel</span> se jmenuje <span class="g-ma">Jakub</span>.</p>
+                    <p class="pronunciation-text">a-no, ysem vda-naa. muuy man-zhel se yme-nu-ye ya-kub</p>
+                </div>
+                <p class="spanish-block">Sí, estoy casada. Mi marido se llama Jakub.</p>
+            </div>
+        </div>
+
+        <!-- Frase 13 -->
+        <div class="sentence-row">
+            <span class="sentence-num">13</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Máte také <span class="g-n">dítě</span>? Nebo <span class="g-n">děti</span>?</p>
+                    <p class="pronunciation-text">maa-te ta-kee dyií-tye? ne-bo dye-tyi?</p>
+                </div>
+                <p class="spanish-block">¿Tenéis también un hijo? ¿O hijos?</p>
+            </div>
+        </div>
+
+        <!-- Frase 14 -->
+        <div class="sentence-row">
+            <span class="sentence-num">14</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Máme dvě <span class="g-n">děti</span>: <span class="g-ma">syna</span> <span class="g-ma">Adama</span> a <span class="g-f">dceru</span> <span class="g-f">Evu</span>.</p>
+                    <p class="pronunciation-text">maa-me dvye dye-tyi: si-na a-da-ma a dtse-ru e-vu</p>
+                </div>
+                <p class="spanish-block">Tenemos dos hijos: un hijo Adam y una hija Eva.</p>
+            </div>
+        </div>
+
+        <!-- Frase 15 -->
+        <div class="sentence-row">
+            <span class="sentence-num">15</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">To je krásná <span class="g-f">rodina</span>! Pozdravuj svého <span class="g-ma">manžela</span> a <span class="g-n">děti</span>.</p>
+                    <p class="pronunciation-text">to ye kraas-naa ro-dyi-na! poz-dra-vuy svee-ho man-zhe-la a dye-tyi</p>
+                </div>
+                <p class="spanish-block">¡Es una familia preciosa! Saluda a tu marido y a los niños.</p>
+            </div>
+        </div>
+
+        <!-- Frase 16 -->
+        <div class="sentence-row">
+            <span class="sentence-num">16</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Děkuji, vyřídím. A kdy poznám tvoje <span class="g-ma">rodiče</span>?</p>
+                    <p class="pronunciation-text">dye-ku-yi, vi-rzhií-dyiím. a kdi poz-naam tvo-ye ro-dyi-che?</p>
+                </div>
+                <p class="spanish-block">Gracias, se lo diré. ¿Y cuándo conoceré a tus padres?</p>
+            </div>
+        </div>
+
+        <!-- Frase 17 -->
+        <div class="sentence-row">
+            <span class="sentence-num">17</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Snad brzy. Naše <span class="g-f">rodina</span> má ráda nové <span class="g-ma">přátele</span>. Můžeš přijet i s <span class="g-f">kamarádkou</span> <span class="g-f">Sofií</span>!</p>
+                    <p class="pronunciation-text">snad br-zi. na-she ro-dyi-na maa raa-da no-vee przhaa-te-le. muu-zhesh przhi-yet i s ka-ma-raad-kou so-fi-yií</p>
+                </div>
+                <p class="spanish-block">Espero que pronto. Nuestra familia adora a los nuevos amigos. ¡Puedes venir también con tu amiga Sofía!</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="notes-section">
+        <h3>Notas de la Lección</h3>
+
+        <div class="note-item">
+            <strong>1. Vocabulario clave de la familia (<em>rodina</em>):</strong>
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Checo</th><th>Pronunciación</th><th>Español</th><th>Género</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>tatínek / otec</td><td>ta-tyií-nek / o-tets</td><td>papá / padre</td><td><span class="g-ma">m. anim.</span></td></tr>
+                    <tr><td>maminka / matka</td><td>ma-min-ka / mat-ka</td><td>mamá / madre</td><td><span class="g-f">fem.</span></td></tr>
+                    <tr><td>bratr</td><td>bra-tr</td><td>hermano</td><td><span class="g-ma">m. anim.</span></td></tr>
+                    <tr><td>sestra</td><td>ses-tra</td><td>hermana</td><td><span class="g-f">fem.</span></td></tr>
+                    <tr><td>syn</td><td>sin</td><td>hijo</td><td><span class="g-ma">m. anim.</span></td></tr>
+                    <tr><td>dcera</td><td>dtse-ra</td><td>hija</td><td><span class="g-f">fem.</span></td></tr>
+                    <tr><td>dítě / děti</td><td>dyií-tye / dye-tyi</td><td>niño / niños</td><td><span class="g-n">neutro</span></td></tr>
+                    <tr><td>dědeček</td><td>dye-de-chek</td><td>abuelo</td><td><span class="g-ma">m. anim.</span></td></tr>
+                    <tr><td>babička</td><td>ba-bich-ka</td><td>abuela</td><td><span class="g-f">fem.</span></td></tr>
+                    <tr><td>manžel / manželka</td><td>man-zhel / man-zhel-ka</td><td>marido / esposa</td><td><span class="g-ma">m.</span> / <span class="g-f">fem.</span></td></tr>
+                    <tr><td>rodiče</td><td>ro-dyi-che</td><td>padres (los dos)</td><td><span class="g-ma">m. anim. pl.</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note-item">
+            <strong>2. Posesivos — adaptación al género del sustantivo:</strong> En checo el posesivo concuerda con el género del objeto poseído, NO con el del poseedor (como en español). Compara:
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Posesivo</th><th>Masc. (bratr)</th><th>Fem. (sestra)</th><th>Neutro (dítě)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>mi (yo)</td><td><span class="g-ma">můj bratr</span></td><td><span class="g-f">moje sestra</span></td><td><span class="g-n">moje dítě</span></td></tr>
+                    <tr><td>tu (tú)</td><td><span class="g-ma">tvůj bratr</span></td><td><span class="g-f">tvoje sestra</span></td><td><span class="g-n">tvoje dítě</span></td></tr>
+                    <tr><td>su (él)</td><td><span class="g-ma">jeho bratr</span></td><td><span class="g-f">jeho sestra</span></td><td><span class="g-n">jeho dítě</span></td></tr>
+                    <tr><td>su (ella)</td><td><span class="g-ma">její bratr</span></td><td><span class="g-f">její sestra</span></td><td><span class="g-n">její dítě</span></td></tr>
+                    <tr><td>nuestro</td><td><span class="g-ma">náš bratr</span></td><td><span class="g-f">naše sestra</span></td><td><span class="g-n">naše dítě</span></td></tr>
+                    <tr><td>vuestro / suyo (Vd.)</td><td><span class="g-ma">váš bratr</span></td><td><span class="g-f">vaše sestra</span></td><td><span class="g-n">vaše dítě</span></td></tr>
+                    <tr><td>su (de ellos)</td><td colspan="3"><strong>jejich</strong> — invariable para los tres géneros</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note-item">
+            <strong>3. Trampa clásica — <em>jeho</em> vs. <em>její</em>:</strong> Hay que pensar en el <em>poseedor</em>, no en lo poseído. Si el dueño es masculino → siempre <strong>jeho</strong>; si es femenino → siempre <strong>její</strong>. Frase 9: <em>jeho žena</em> = "su esposa" (de él, el abuelo). Si quisieras decir "su esposo" hablando de la abuela, sería <em>její manžel</em>.
+        </div>
+
+        <div class="note-item">
+            <strong>4. Frases hechas para presentar familiares:</strong>
+            <ul>
+                <li><strong>To je můj/moje...</strong> — "Este/Esta es mi..." (frase 3).</li>
+                <li><strong>Jmenuje se...</strong> — "Se llama..." (de <em>jmenovat se</em>, lección 4).</li>
+                <li><strong>Je jí / mu... let</strong> — "Tiene... años" (frase 5; <em>jí</em> = a ella, <em>mu</em> = a él).</li>
+                <li><strong>Bohužel už nežije</strong> — "Lamentablemente ya no vive" (frase 9), eufemismo común.</li>
+            </ul>
+        </div>
+
+        <div class="note-item">
+            <strong>5. Estado civil:</strong> Un hombre dice <strong><span class="g-ma">ženatý</span></strong> (frase 11), una mujer dice <strong><span class="g-f">vdaná</span></strong> (frase 11-12). Para "soltero/a" se usan <em>svobodný</em> / <em>svobodná</em>.
+        </div>
+
+        <div class="note-item">
+            <strong>6. Recuerda de lecciones anteriores:</strong>
+            <ul>
+                <li><strong>být</strong> (L1): <em>jsem, jsi, je, jsme, jste, jsou</em>.</li>
+                <li><strong>mít</strong> (L4): <em>mám, máš, má, máme, máte, mají</em>.</li>
+                <li>Países y procedencia (L2): <em>z + genitivo</em> (z Olomouce, z Madridu).</li>
+                <li>Números 1–5 (L4): <em>jeden/jedna/jedno, dva/dvě, tři, čtyři, pět</em>.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="exercises-section">
+        <h3>Actividades de Fijación</h3>
+
+        <!-- EJERCICIO 1 -->
+        <div class="exercise-card">
+            <h4>Ejercicio 1: Comprensión Pasiva</h4>
+            <p>Lee en voz alta y traduce mentalmente cada frase. Fíjate en cómo cambia el posesivo según el género:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>Moje <span class="g-f">maminka</span> a můj <span class="g-ma">tatínek</span> jsou z <span class="g-f">Prahy</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Mi mamá y mi papá son de Praga.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Naše <span class="g-f">rodina</span> má dvě <span class="g-n">děti</span>: jednoho <span class="g-ma">syna</span> a jednu <span class="g-f">dceru</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Nuestra familia tiene dos hijos: un hijo y una hija.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Její <span class="g-ma">bratr</span> se jmenuje <span class="g-ma">Petr</span> a je mu třicet <span class="g-mi">let</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Su hermano (de ella) se llama Petr y tiene treinta años.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Můj <span class="g-ma">dědeček</span> má rád <span class="g-f">kávu</span> a moje <span class="g-f">babička</span> má ráda <span class="g-n">pivo</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Mi abuelo adora el café y mi abuela adora la cerveza.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Jejich <span class="g-f">sestra</span> bydlí v <span class="g-f">Olomouci</span> a jejich <span class="g-ma">manžel</span> je z <span class="g-n">Brna</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Su hermana (de ellos) vive en Olomouc y su marido (de ella) es de Brno.</span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- EJERCICIO 2 -->
+        <div class="exercise-card" id="ex2">
+            <h4>Ejercicio 2: Traducción Activa (Escribe en Checo)</h4>
+            <p>Traduce la frase completa al checo. Se aceptan respuestas sin acentos:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>Mi papá se llama Petr.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 0)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-0" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Můj tatínek se jmenuje Petr.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Mi hermana tiene cinco años.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 1)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-1" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Mojí sestře je pět let.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Tenemos dos hijos.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 2)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-2" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Máme dvě děti.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>¿Cómo se llama tu hermano?</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 3)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-3" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Jak se jmenuje tvůj bratr?</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Su esposa (de él) es de Praga.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 4)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-4" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Jeho žena je z Prahy.</strong></span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- EJERCICIO 3 -->
+        <div class="exercise-card" id="ex3">
+            <h4>Ejercicio 3: Gramática y Contexto (Completa los huecos)</h4>
+            <p>Elige el posesivo o la palabra que concuerda con el sustantivo:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>To je </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 0)" placeholder="..." autocomplete="off"><span> <span class="g-ma">bratr</span>.</span><br>
+                    <small>Pista: <em>"Es mi hermano" — posesivo de yo + masc. anim.</em></small>
+                    <span id="feedback-ex3-0" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>můj</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Tady je </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 1)" placeholder="..." autocomplete="off"><span> <span class="g-f">sestra</span>.</span><br>
+                    <small>Pista: <em>"Aquí está mi hermana" — posesivo de yo + fem.</em></small>
+                    <span id="feedback-ex3-1" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>moje</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span></span><input type="text" class="ch-input-short" oninput="validateEx3(this, 2)" placeholder="..." autocomplete="off"><span> <span class="g-n">dítě</span> je hezké.</span><br>
+                    <small>Pista: <em>"Tu niño/a es lindo/a" — posesivo de tú + neutro</em></small>
+                    <span id="feedback-ex3-2" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>tvoje</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-f">Petra</span> má </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 3)" placeholder="..." autocomplete="off"><span> <span class="g-ma">manžela</span> z <span class="g-f">Olomouce</span>.</span><br>
+                    <small>Pista: <em>"Petra tiene a su marido (de ella) de Olomouc" — posesivo "de ella"</em></small>
+                    <span id="feedback-ex3-3" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>jejího</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span></span><input type="text" class="ch-input-short" oninput="validateEx3(this, 4)" placeholder="..." autocomplete="off"><span> <span class="g-f">babička</span> bydlí v <span class="g-mi">Brně</span>.</span><br>
+                    <small>Pista: <em>"Nuestra abuela vive en Brno" — posesivo "nuestra" + fem.</em></small>
+                    <span id="feedback-ex3-4" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>naše</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Mám dva </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 5)" placeholder="..." autocomplete="off"><span>.</span><br>
+                    <small>Pista: <em>"Tengo dos hermanos" — plural masc. anim. de bratr</em></small>
+                    <span id="feedback-ex3-5" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>bratry</strong></span>
+                </li>
+            </ol>
+        </div>
+    </section>
+</div>
+
+<script>
+    function togglePronunciation() {
+        document.querySelectorAll('.pronunciation-text').forEach(f => f.classList.toggle('hidden'));
+    }
+
+    function toggleTranslation() {
+        const trans = document.querySelectorAll('.spanish-block');
+        const btn = document.querySelectorAll('.btn')[1];
+        trans.forEach(f => f.classList.toggle('hidden'));
+        btn.textContent = trans[0].classList.contains('hidden') ? "Mostrar Español (Fase Pasiva)" : "Ocultar Español (Fase Activa)";
+    }
+
+    function toggleSolutions() {
+        document.querySelectorAll('.solution-toggle').forEach(s => s.classList.toggle('hidden'));
+    }
+
+    function cleanText(text) {
+        return text.trim().toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?¿¡]/g,"").replace(/\s+/g, " ");
+    }
+
+    function stripDiacritics(text) {
+        return text.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+
+    const answersEx2Strict = [
+        "můj tatínek se jmenuje petr.",
+        "mojí sestře je pět let.",
+        "máme dvě děti.",
+        "jak se jmenuje tvůj bratr?",
+        "jeho žena je z prahy."
+    ];
+
+    function validateEx2(input, index) {
+        const val = cleanText(input.value);
+        const feedbackEl = document.getElementById(`feedback-ex2-${index}`);
+        const strictClean = cleanText(answersEx2Strict[index]);
+        const looseClean = stripDiacritics(strictClean);
+        const userLoose = stripDiacritics(val);
+
+        if (val === "") {
+            feedbackEl.textContent = "";
+            input.style.borderColor = "var(--border-color)";
+            return;
+        }
+
+        if (val === strictClean) {
+            feedbackEl.textContent = "✓ ¡Perfecto! Excelente ortografía.";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else if (userLoose === looseClean) {
+            feedbackEl.textContent = "✓ ¡Correcto! Intenta usar los acentos correctos (á, ě, š, ř, ů).";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else {
+            feedbackEl.textContent = "✗ Sigue intentándolo...";
+            feedbackEl.className = "feedback incorrect";
+            input.style.borderColor = "var(--error-color)";
+        }
+    }
+
+    const answersEx3 = [
+        ["můj", "muj"],
+        ["moje"],
+        ["tvoje"],
+        ["jejího", "jejiho"],
+        ["naše", "nase"],
+        ["bratry"]
+    ];
+
+    function validateEx3(input, index) {
+        const val = cleanText(input.value);
+        const feedbackEl = document.getElementById(`feedback-ex3-${index}`);
+
+        if (val === "") {
+            feedbackEl.textContent = "";
+            input.style.borderColor = "var(--border-color)";
+            return;
+        }
+
+        const accepted = answersEx3[index].map(a => cleanText(a));
+        if (accepted.includes(val) || accepted.includes(stripDiacritics(val))) {
+            feedbackEl.textContent = "✓";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else {
+            feedbackEl.textContent = "✗";
+            feedbackEl.className = "feedback incorrect";
+            input.style.borderColor = "var(--error-color)";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        toggleSolutions();
+    });
+</script>
+
+<!-- Pronunciación (Text-to-Speech del navegador) -->
+<script>
+(function () {
+    var synth = window.speechSynthesis;
+    var supported = !!synth;
+    var csVoice = null;
+    function pickVoice() {
+        if (!supported) return;
+        var voices = synth.getVoices();
+        csVoice = voices.find(function (v) { return /^cs(\b|[-_])/i.test(v.lang); })
+               || voices.find(function (v) { return /czech|česk/i.test(v.name); }) || null;
+    }
+    if (supported) {
+        pickVoice();
+        if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = pickVoice;
+    }
+    function speak(text, btn) {
+        if (!supported) return;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'cs-CZ';
+        if (csVoice) u.voice = csVoice;
+        u.rate = 0.9;
+        u.onstart = function () { btn.classList.add('speaking'); };
+        u.onend = u.onerror = function () { btn.classList.remove('speaking'); };
+        synth.speak(u);
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.czech-text').forEach(function (el) {
+            var text = el.textContent.trim();
+            if (!text) return;
+            var btn = document.createElement('button');
+            btn.className = 'tts-btn';
+            btn.type = 'button';
+            btn.setAttribute('aria-label', 'Reproducir pronunciación');
+            btn.title = supported ? 'Escuchar pronunciación' : 'Tu navegador no soporta síntesis de voz';
+            btn.textContent = '🔊';
+            if (!supported) btn.disabled = true;
+            btn.addEventListener('click', function () { speak(text, btn); });
+            el.insertBefore(btn, el.firstChild);
+        });
+    });
+})();
+</script>
+</body>
+</html>

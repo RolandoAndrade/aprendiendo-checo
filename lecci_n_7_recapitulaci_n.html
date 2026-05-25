@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checo Assimil - Lección 7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --container-bg: #ffffff;
+            --text-color: #2b2b2b;
+            --accent-color: #9e1b1b;
+            --border-color: #e2e0d9;
+            --pronunciation-color: #616161;
+            --masculine-anim: #0d47a1;
+            --masculine-inanim: #0288d1;
+            --feminine: #e65100;
+            --neutral: #2e7d32;
+            --success-color: #2e7d32;
+            --error-color: #b71c1c;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --container-bg: #1e1e1e;
+                --text-color: #e0e0e0;
+                --accent-color: #ff5252;
+                --border-color: #333333;
+                --pronunciation-color: #a0a0a0;
+                --masculine-anim: #42a5f5;
+                --masculine-inanim: #29b6f6;
+                --feminine: #ff9800;
+                --neutral: #66bb6a;
+                --success-color: #4caf50;
+                --error-color: #ef5350;
+            }
+        }
+        body { font-family: 'Lora', Georgia, serif; line-height: 1.6; background-color: var(--bg-color); color: var(--text-color); padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 800px; width: 100%; background-color: var(--container-bg); padding: 35px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid var(--accent-color); padding-bottom: 20px; }
+        h1 { margin: 0; color: var(--accent-color); font-size: 2rem; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        .sub-title { font-style: italic; font-size: 1.3rem; opacity: 0.9; display: block; margin-top: 5px; }
+        .progress-badge { background-color: var(--accent-color); color: white; font-family: 'Montserrat', sans-serif; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; display: inline-block; margin-bottom: 10px; }
+        .meta-info { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--text-color); background: rgba(128,128,128,0.05); padding: 12px 18px; border-radius: 8px; margin-top: 15px; border-left: 4px solid var(--accent-color); text-align: left; }
+        .controls { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; font-family: 'Montserrat', sans-serif; justify-content: center; }
+        .btn { background: transparent; border: 1.5px solid var(--accent-color); color: var(--accent-color); padding: 8px 16px; border-radius: 25px; cursor: pointer; font-weight: 500; font-size: 0.85rem; transition: all 0.2s; }
+        .btn:hover { background: var(--accent-color); color: #fff; box-shadow: 0 2px 8px rgba(158, 27, 27, 0.3); }
+        .sentence-row { display: flex; padding: 16px 0; border-bottom: 1px dashed var(--border-color); }
+        .sentence-num { font-family: 'Montserrat', sans-serif; font-weight: bold; color: var(--accent-color); width: 35px; font-size: 1.1rem; }
+        .sentence-content { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; width: 100%; }
+        @media (max-width: 650px) { .sentence-content { grid-template-columns: 1fr; gap: 8px; } }
+        .czech-text { font-weight: 600; margin: 0; font-size: 1.15rem; }
+        .pronunciation-text { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--pronunciation-color); margin: 4px 0 0 0; font-style: italic; }
+        .spanish-block { margin: 0; display: flex; align-items: center; font-size: 1.05rem; }
+        .g-ma { color: var(--masculine-anim) !important; font-weight: bold; }
+        .g-mi { color: var(--masculine-inanim) !important; font-weight: bold; }
+        .g-f { color: var(--feminine) !important; font-weight: bold; }
+        .g-n { color: var(--neutral) !important; font-weight: bold; }
+        .notes-section, .exercises-section { margin-top: 40px; background: rgba(128,128,128,0.02); padding: 25px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .notes-section h3, .exercises-section h3 { margin-top: 0; color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; }
+        .note-item { margin-bottom: 16px; font-size: 1rem; }
+        .note-item strong { font-family: 'Montserrat', sans-serif; }
+        .gender-legend { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; background: rgba(128,128,128,0.05); padding: 10px; border-radius: 6px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-color { width: 12px; height: 12px; border-radius: 50%; }
+        .numbers-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; }
+        .numbers-table th, .numbers-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-color); }
+        .numbers-table th { background: rgba(158,27,27,0.06); color: var(--accent-color); }
+        .phonetic-card { background: rgba(128,128,128,0.05); border-left: 4px solid var(--accent-color); padding: 10px 14px; margin: 10px 0; border-radius: 6px; font-size: 0.95rem; }
+        .phonetic-card .ipa { font-family: 'Montserrat', sans-serif; color: var(--accent-color); font-weight: 700; }
+        .exercise-card { background: var(--container-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .exercise-card h4 { margin-top: 0; color: var(--text-color); font-family: 'Montserrat', sans-serif; font-size: 1.1rem; border-left: 4px solid var(--accent-color); padding-left: 10px; }
+        .exercise-list { padding-left: 20px; margin: 15px 0 0 0; }
+        .exercise-item { margin-bottom: 20px; font-size: 1rem; }
+        .ch-input { font-family: inherit; font-size: 1rem; padding: 6px 12px; border: 1.5px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); width: 90%; max-width: 400px; display: block; margin-top: 8px; transition: border-color 0.2s; }
+        .ch-input-short { font-family: inherit; font-size: 1rem; padding: 4px 8px; border: 1.5px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); width: 130px; text-align: center; transition: border-color 0.2s; display: inline-block; }
+        .ch-input:focus, .ch-input-short:focus { border-color: var(--accent-color); outline: none; }
+        .ex-solution { display: block; margin-top: 8px; font-size: 0.9rem; color: var(--pronunciation-color); background: rgba(128,128,128,0.05); padding: 6px 12px; border-radius: 6px; border-left: 4px solid var(--accent-color); font-style: italic; }
+        .feedback { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; margin-top: 6px; display: block; }
+        .feedback.correct { color: var(--success-color); }
+        .feedback.incorrect { color: var(--error-color); }
+        .hidden { display: none !important; }
+        .tts-btn { font-family: sans-serif; cursor: pointer; border: none; background: transparent; color: var(--accent-color); font-size: 0.95rem; padding: 0; margin-right: 6px; vertical-align: middle; line-height: 1; opacity: 0.7; transition: opacity 0.15s, transform 0.15s; }
+        .tts-btn:hover { opacity: 1; transform: scale(1.15); }
+        .tts-btn.speaking { opacity: 1; color: var(--neutral); }
+        .tts-btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+        .back-link { display: inline-block; margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--accent-color); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .recap-card { background: rgba(158,27,27,0.04); border: 1px solid rgba(158,27,27,0.2); border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 0.95rem; }
+        .recap-card h5 { margin: 0 0 6px 0; font-family: 'Montserrat', sans-serif; color: var(--accent-color); font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back-link" href="index.html">← Volver al índice</a>
+    <header>
+        <div class="progress-badge">Bloque 1: Supervivencia • Lección 7 de 28 · FIN DEL BLOQUE</div>
+        <h1>Lección 7: Recapitulación</h1>
+        <span class="sub-title">Opakování — být a mít</span>
+        <div class="meta-info">
+            <strong>Objetivo principal:</strong> Consolidar las conjugaciones completas de los dos verbos pilares del checo, <strong>být</strong> (ser/estar) y <strong>mít</strong> (tener), y reactivar todo el vocabulario y estructuras de las lecciones 1–6 en un diálogo de despedida con los cuatro personajes del bloque (Carlos, Jana, Sofia y Lucas).
+        </div>
+    </header>
+
+    <div class="controls">
+        <button class="btn" onclick="togglePronunciation()">Mostrar/Ocultar Pronunciación</button>
+        <button class="btn" onclick="toggleTranslation()">Ocultar Español (Fase Activa)</button>
+        <button class="btn" onclick="toggleSolutions()">Mostrar/Ocultar Soluciones</button>
+    </div>
+
+    <div class="gender-legend">
+        <span style="font-weight: bold; margin-right: 5px;">Guía de Géneros AFS:</span>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--masculine-anim);"></div><span class="g-ma">Masculino Animado</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--masculine-inanim);"></div><span class="g-mi">Masculino Inanimado</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--feminine);"></div><span class="g-f">Femenino</span></div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--neutral);"></div><span class="g-n">Neutro</span></div>
+    </div>
+
+    <main class="dialogue">
+        <!-- Frase 1 -->
+        <div class="sentence-row">
+            <span class="sentence-num">1</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Dobrý den všem! Vítejte v <span class="g-f">kavárně</span> U Zlaté konvice. Máte <span class="g-f">rezervaci</span>?</p>
+                    <p class="pronunciation-text">do-brií den fshem! vií-tey-te f ka-vaar-nye u zla-tee kon-vi-tse. maa-te re-zer-va-tsi?</p>
+                </div>
+                <p class="spanish-block">¡Buenos días a todos! Bienvenidos a la cafetería "Al Jarro Dorado". ¿Tienen reserva?</p>
+            </div>
+        </div>
+
+        <!-- Frase 2 -->
+        <div class="sentence-row">
+            <span class="sentence-num">2</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ano, máme <span class="g-f">rezervaci</span> pro čtyři <span class="g-ma">lidi</span>. Jsme <span class="g-ma">Carlos</span>, <span class="g-f">Jana</span>, <span class="g-f">Sofia</span> a <span class="g-ma">Lucas</span>.</p>
+                    <p class="pronunciation-text">a-no, maa-me re-zer-va-tsi pro chti-rzhi li-dyi. ysme tsar-los, ya-na, so-fi-ya a lu-kas</p>
+                </div>
+                <p class="spanish-block">Sí, tenemos una reserva para cuatro personas. Somos Carlos, Jana, Sofía y Lucas.</p>
+            </div>
+        </div>
+
+        <!-- Frase 3 -->
+        <div class="sentence-row">
+            <span class="sentence-num">3</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Výborně. <span class="g-ma">Váš stůl</span> je tady, u <span class="g-n">okna</span>. Co si dáte k <span class="g-n">pití</span>?</p>
+                    <p class="pronunciation-text">vií-bor-nye. vaash stuul ye ta-di, u ok-na. tso si daa-te k pi-tyií?</p>
+                </div>
+                <p class="spanish-block">Excelente. Su mesa está aquí, junto a la ventana. ¿Qué van a tomar de beber?</p>
+            </div>
+        </div>
+
+        <!-- Frase 4 -->
+        <div class="sentence-row">
+            <span class="sentence-num">4</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Já si dám <span class="g-f">kávu</span>, prosím. Mám rád silnou <span class="g-f">kávu</span>.</p>
+                    <p class="pronunciation-text">yaa si daam kaa-vu, pro-siím. maam raad sil-nou kaa-vu</p>
+                </div>
+                <p class="spanish-block">Yo tomaré un café, por favor. Me gusta el café fuerte.</p>
+            </div>
+        </div>
+
+        <!-- Frase 5 -->
+        <div class="sentence-row">
+            <span class="sentence-num">5</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Pro mě <span class="g-ma">čaj</span> s <span class="g-mi">citronem</span>, děkuji. Já <span class="g-f">kávu</span> nemám ráda.</p>
+                    <p class="pronunciation-text">pro mnye chay s tsi-tro-nem, dye-ku-yi. yaa kaa-vu ne-maam raa-da</p>
+                </div>
+                <p class="spanish-block">Para mí un té con limón, gracias. A mí no me gusta el café.</p>
+            </div>
+        </div>
+
+        <!-- Frase 6 -->
+        <div class="sentence-row">
+            <span class="sentence-num">6</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A my dva s <span class="g-ma">Lucasem</span> si dáme jedno <span class="g-n">pivo</span>! Máte Pilsner?</p>
+                    <p class="pronunciation-text">a mi dva s lu-ka-sem si daa-me yed-no pi-vo! maa-te pil-zner?</p>
+                </div>
+                <p class="spanish-block">Y nosotros dos con Lucas tomaremos una cerveza. ¿Tenéis Pilsner?</p>
+            </div>
+        </div>
+
+        <!-- Frase 7 -->
+        <div class="sentence-row">
+            <span class="sentence-num">7</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Samozřejmě. <span class="g-ma">Pán</span> z <span class="g-f">Francie</span>, vy jste tady poprvé?</p>
+                    <p class="pronunciation-text">sa-mo-zhrey-mnye. paan s fran-tsi-ye, vi yste ta-di po-pr-vee?</p>
+                </div>
+                <p class="spanish-block">Por supuesto. Señor de Francia, ¿está usted aquí por primera vez?</p>
+            </div>
+        </div>
+
+        <!-- Frase 8 -->
+        <div class="sentence-row">
+            <span class="sentence-num">8</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ne, nejsem. Bydlím v <span class="g-f">Praze</span> už tři <span class="g-mi">měsíce</span>. Jsem <span class="g-ma">student</span>.</p>
+                    <p class="pronunciation-text">ne, ney-sem. bid-lím f pra-ze ush trzhi mnye-sií-tse. ysem stu-dent</p>
+                </div>
+                <p class="spanish-block">No, no lo soy. Vivo en Praga ya tres meses. Soy estudiante.</p>
+            </div>
+        </div>
+
+        <!-- Frase 9 -->
+        <div class="sentence-row">
+            <span class="sentence-num">9</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A vy, <span class="g-f">paní</span> <span class="g-f">Jano</span>, vy jste <span class="g-f">Češka</span>, viďte? Máte tady <span class="g-f">rodinu</span>?</p>
+                    <p class="pronunciation-text">a vi, pa-nyií ya-no, vi yste chesh-ka, vidy-te? maa-te ta-di ro-dyi-nu?</p>
+                </div>
+                <p class="spanish-block">¿Y usted, señora Jana, es checa, verdad? ¿Tiene aquí familia?</p>
+            </div>
+        </div>
+
+        <!-- Frase 10 -->
+        <div class="sentence-row">
+            <span class="sentence-num">10</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ano, jsem <span class="g-f">Češka</span>. Můj <span class="g-ma">manžel</span> <span class="g-ma">Jakub</span> a naše dvě <span class="g-n">děti</span> jsou doma. Moji <span class="g-ma">rodiče</span> bydlí v <span class="g-f">Olomouci</span>.</p>
+                    <p class="pronunciation-text">a-no, ysem chesh-ka. muuy man-zhel ya-kub a na-she dvye dye-tyi ysou do-ma. mo-yi ro-dyi-che bid-lií v o-lo-mou-tsi</p>
+                </div>
+                <p class="spanish-block">Sí, soy checa. Mi marido Jakub y nuestros dos hijos están en casa. Mis padres viven en Olomouc.</p>
+            </div>
+        </div>
+
+        <!-- Frase 11 -->
+        <div class="sentence-row">
+            <span class="sentence-num">11</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">A vy dva, <span class="g-f">slečno</span> <span class="g-f">Sofie</span> a <span class="g-ma">pane</span> <span class="g-ma">Carlosi</span>, jste <span class="g-ma">bratr</span> a <span class="g-f">sestra</span>?</p>
+                    <p class="pronunciation-text">a vi dva, slech-no so-fi-ye a pa-ne tsar-lo-si, yste bra-tr a ses-tra?</p>
+                </div>
+                <p class="spanish-block">¿Y ustedes dos, señorita Sofía y señor Carlos, son hermanos?</p>
+            </div>
+        </div>
+
+        <!-- Frase 12 -->
+        <div class="sentence-row">
+            <span class="sentence-num">12</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Ne, nejsme <span class="g-ma">bratr</span> a <span class="g-f">sestra</span>. Jsme <span class="g-ma">kamarádi</span>. Oba jsme ze <span class="g-n">Španělska</span>.</p>
+                    <p class="pronunciation-text">ne, ney-sme bra-tr a ses-tra. ysme ka-ma-raa-dyi. o-ba ysme ze shpa-nyel-ska</p>
+                </div>
+                <p class="spanish-block">No, no somos hermanos. Somos amigos. Los dos somos de España.</p>
+            </div>
+        </div>
+
+        <!-- Frase 13 -->
+        <div class="sentence-row">
+            <span class="sentence-num">13</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Já jsem z <span class="g-mi">Madridu</span> a <span class="g-f">Sofia</span> je z <span class="g-f">Barcelony</span>. Kolik <span class="g-mi">let</span> tady už bydlíte vy?</p>
+                    <p class="pronunciation-text">yaa ysem s ma-dri-du a so-fi-ya ye s bar-tse-lo-ni. ko-lik let ta-di ush bid-lií-te vi?</p>
+                </div>
+                <p class="spanish-block">Yo soy de Madrid y Sofía es de Barcelona. ¿Cuántos años llevan viviendo aquí ustedes?</p>
+            </div>
+        </div>
+
+        <!-- Frase 14 -->
+        <div class="sentence-row">
+            <span class="sentence-num">14</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Naše <span class="g-f">kavárna</span> tady je už dvacet <span class="g-mi">let</span>. Máme pět <span class="g-ma">stálých hostů</span> z <span class="g-n">Španělska</span>!</p>
+                    <p class="pronunciation-text">na-she ka-vaar-na ta-di ye ush dva-tset let. maa-me pyet staa-líkh hos-tuu ze shpa-nyel-ska!</p>
+                </div>
+                <p class="spanish-block">Nuestra cafetería está aquí desde hace veinte años. ¡Tenemos cinco clientes habituales de España!</p>
+            </div>
+        </div>
+
+        <!-- Frase 15 -->
+        <div class="sentence-row">
+            <span class="sentence-num">15</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text"><span class="g-f">Jano</span>, líbí se ti tady? Není to moc hlučné?</p>
+                    <p class="pronunciation-text">ya-no, lií-bií se ti ta-di? ne-nyií to mots hluch-nee?</p>
+                </div>
+                <p class="spanish-block">Jana, ¿te gusta esto? ¿No es muy ruidoso?</p>
+            </div>
+        </div>
+
+        <!-- Frase 16 -->
+        <div class="sentence-row">
+            <span class="sentence-num">16</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Líbí se mi moc! Mám ráda tuhle <span class="g-f">kavárnu</span> a mám ráda i naše nové <span class="g-ma">přátele</span>.</p>
+                    <p class="pronunciation-text">lií-bií se mi mots! maam raa-da tu-hle ka-vaar-nu a maam raa-da i na-she no-vee przhaa-te-le</p>
+                </div>
+                <p class="spanish-block">¡Me encanta! Adoro esta cafetería y adoro también a nuestros nuevos amigos.</p>
+            </div>
+        </div>
+
+        <!-- Frase 17 -->
+        <div class="sentence-row">
+            <span class="sentence-num">17</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Tak na <span class="g-n">zdraví</span>, <span class="g-ma">přátelé</span>! Na <span class="g-f">Prahu</span> a na novou <span class="g-f">kapitolu</span> v <span class="g-f">češtině</span>!</p>
+                    <p class="pronunciation-text">tak na zdra-vií, przhaa-te-le! na pra-hu a na no-vou ka-pi-to-lu f chesh-tyi-nye!</p>
+                </div>
+                <p class="spanish-block">¡Pues a vuestra salud, amigos! ¡Por Praga y por un nuevo capítulo en el aprendizaje del checo!</p>
+            </div>
+        </div>
+
+        <!-- Frase 18 -->
+        <div class="sentence-row">
+            <span class="sentence-num">18</span>
+            <div class="sentence-content">
+                <div class="czech-block">
+                    <p class="czech-text">Na <span class="g-n">zdraví</span>! Měj se hezky, <span class="g-ma">Carlosi</span>, uvidíme se zítra!</p>
+                    <p class="pronunciation-text">na zdra-vií! myey se hes-ki, tsar-lo-si, u-vi-dyií-me se ziít-ra!</p>
+                </div>
+                <p class="spanish-block">¡Salud! Que te vaya bien, Carlos, ¡nos vemos mañana!</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="notes-section">
+        <h3>Notas de la Lección — Conjugaciones maestras</h3>
+
+        <div class="note-item">
+            <strong>1. <em>být</em> (ser/estar) — conjugación completa en presente:</strong> El verbo más importante del checo. Apréndelo como un mantra.
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Pronombre</th><th>Afirmativo</th><th>Negativo</th><th>Ejemplo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>já</td><td><strong>jsem</strong></td><td><strong>nejsem</strong></td><td>Jsem <span class="g-ma">Carlos</span>. / Nejsem <span class="g-ma">Čech</span>.</td></tr>
+                    <tr><td>ty</td><td><strong>jsi</strong></td><td><strong>nejsi</strong></td><td>Jsi <span class="g-f">Češka</span>? / Nejsi z <span class="g-f">Prahy</span>?</td></tr>
+                    <tr><td>on / ona / ono</td><td><strong>je</strong></td><td><strong>není</strong></td><td><span class="g-f">Jana</span> je <span class="g-f">vdaná</span>. / <span class="g-ma">Lucas</span> není <span class="g-ma">Čech</span>.</td></tr>
+                    <tr><td>my</td><td><strong>jsme</strong></td><td><strong>nejsme</strong></td><td>Jsme <span class="g-ma">kamarádi</span>. / Nejsme <span class="g-ma">bratr</span> a <span class="g-f">sestra</span>.</td></tr>
+                    <tr><td>vy</td><td><strong>jste</strong></td><td><strong>nejste</strong></td><td>Vy jste tady poprvé? (formal/plural)</td></tr>
+                    <tr><td>oni / ony / ona</td><td><strong>jsou</strong></td><td><strong>nejsou</strong></td><td><span class="g-n">Děti</span> jsou doma. / Moji <span class="g-ma">rodiče</span> nejsou tady.</td></tr>
+                </tbody>
+            </table>
+            <em>Truco fonético:</em> en el habla coloquial, la <strong>j-</strong> inicial es muda ante consonante. Suena <em>sem, si, sme, ste, sou</em>. Pero al escribir, ¡siempre con j!
+        </div>
+
+        <div class="note-item">
+            <strong>2. <em>mít</em> (tener) — conjugación completa en presente:</strong>
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Pronombre</th><th>Afirmativo</th><th>Negativo</th><th>Ejemplo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>já</td><td><strong>mám</strong></td><td><strong>nemám</strong></td><td>Mám <span class="g-f">rezervaci</span>. / Nemám rád <span class="g-f">zimu</span>.</td></tr>
+                    <tr><td>ty</td><td><strong>máš</strong></td><td><strong>nemáš</strong></td><td>Máš <span class="g-ma">bratra</span>? / Nemáš <span class="g-f">kávu</span>?</td></tr>
+                    <tr><td>on / ona / ono</td><td><strong>má</strong></td><td><strong>nemá</strong></td><td><span class="g-f">Sofia</span> má ráda <span class="g-f">hudbu</span>. / Nemá <span class="g-mi">klíč</span>.</td></tr>
+                    <tr><td>my</td><td><strong>máme</strong></td><td><strong>nemáme</strong></td><td>Máme dvě <span class="g-n">děti</span>. / Nemáme <span class="g-f">adresu</span>.</td></tr>
+                    <tr><td>vy</td><td><strong>máte</strong></td><td><strong>nemáte</strong></td><td>Máte <span class="g-f">rezervaci</span>? (formal/plural)</td></tr>
+                    <tr><td>oni / ony / ona</td><td><strong>mají</strong></td><td><strong>nemají</strong></td><td><span class="g-n">Děti</span> mají rády <span class="g-f">školu</span>. / Nemají <span class="g-mi">čas</span>.</td></tr>
+                </tbody>
+            </table>
+            La <em>a</em> de <em>má-</em> es <strong>siempre larga</strong> (con čárka): mám, máš, má, máme, máte. Solo "mají" pierde la tilde por la combinación <em>-ají</em>.
+        </div>
+
+        <div class="note-item">
+            <strong>3. Resumen visual del bloque 1:</strong>
+            <div class="recap-card">
+                <h5>L1 · Saludos</h5>
+                Ahoj / Dobrý den / Na shledanou / Děkuji / Prosím / Jak se máš? / Mám se dobře.
+            </div>
+            <div class="recap-card">
+                <h5>L2 · Procedencia</h5>
+                Odkud jsi? — Jsem z <span class="g-mi">Madridu</span> / ze <span class="g-n">Španělska</span>. Nacionalidades: <span class="g-ma">Čech</span>/<span class="g-f">Češka</span>, <span class="g-ma">Španěl</span>/<span class="g-f">Španělka</span>, <span class="g-ma">Francouz</span>.
+            </div>
+            <div class="recap-card">
+                <h5>L3 · Cafetería</h5>
+                Dám si <span class="g-f">kávu</span>/<span class="g-ma">čaj</span>/<span class="g-n">pivo</span>. Demostrativos <strong>ten / ta / to</strong>. Adjetivos -ý/-á/-é. Acusativo "soft" femenino (káva → kávu).
+            </div>
+            <div class="recap-card">
+                <h5>L4 · Datos y números</h5>
+                Jmenuji se… Je mi 32 let. Números 1-5 con género (jeden/jedna/jedno, dva/dvě, tři, čtyři, pět). Fonética <em>ch / j / š</em>.
+            </div>
+            <div class="recap-card">
+                <h5>L5 · Familia y posesivos</h5>
+                <span class="g-ma">tatínek</span>, <span class="g-f">maminka</span>, <span class="g-ma">bratr</span>, <span class="g-f">sestra</span>, <span class="g-n">dítě</span>/<span class="g-n">děti</span>. Posesivos: můj/moje, tvůj/tvoje, jeho, její, náš/naše, váš/vaše, jejich.
+            </div>
+            <div class="recap-card">
+                <h5>L6 · Gustos</h5>
+                Triple estructura: <strong>mít rád</strong> + acusativo / <strong>líbit se</strong> + dativo / <strong>rád</strong> + verbo. Concordancia de <em>rád</em> (rád, ráda, rádo, rádi, rády).
+            </div>
+        </div>
+
+        <div class="note-item">
+            <strong>4. Vocativo — repaso rápido:</strong> Cuando llamas a alguien por su nombre, el checo lo declina en vocativo. Tabla útil:
+            <table class="numbers-table">
+                <thead>
+                    <tr><th>Nominativo</th><th>Vocativo</th><th>Tipo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="g-ma">Carlos</span></td><td><span class="g-ma">Carlosi</span></td><td>masc. anim. → -e/-i</td></tr>
+                    <tr><td><span class="g-ma">Lucas</span></td><td><span class="g-ma">Lucasi</span></td><td>masc. anim. → -i</td></tr>
+                    <tr><td><span class="g-ma">pan</span> (señor)</td><td><span class="g-ma">pane</span></td><td>masc. anim. → -e</td></tr>
+                    <tr><td><span class="g-f">Jana</span></td><td><span class="g-f">Jano</span></td><td>fem. -a → -o</td></tr>
+                    <tr><td><span class="g-f">Sofia</span></td><td><span class="g-f">Sofie</span></td><td>fem. -ia → -ie</td></tr>
+                    <tr><td><span class="g-f">slečna</span> (señorita)</td><td><span class="g-f">slečno</span></td><td>fem. -a → -o</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note-item">
+            <strong>5. Cuándo usar <em>vy</em> en lugar de <em>ty</em>:</strong> El camarero (frases 1, 3, 7, 9) trata a los clientes de <em>vy</em> aunque hable con una sola persona — es el equivalente de "usted". Verás <em>jste</em>, <em>máte</em>, <em>vaše</em>. Entre amigos (frases 4, 5, 15) usan <em>jsi</em>, <em>máš</em>, <em>tvoje</em>. Esta distinción te seguirá durante todo el curso.
+        </div>
+    </section>
+
+    <section class="exercises-section">
+        <h3>Actividades de Fijación — examen del bloque</h3>
+
+        <!-- EJERCICIO 1 -->
+        <div class="exercise-card">
+            <h4>Ejercicio 1: Comprensión Pasiva (integradora)</h4>
+            <p>Cada frase combina vocabulario de varias lecciones del bloque. Tradúcela mentalmente:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span><span class="g-ma">Carlos</span> je z <span class="g-mi">Madridu</span> a má dvě <span class="g-f">kamarádky</span>: <span class="g-f">Janu</span> a <span class="g-f">Sofii</span>. Bydlí v <span class="g-mi">hotelu</span> v <span class="g-f">Praze</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Carlos es de Madrid y tiene dos amigas: Jana y Sofía. Vive en un hotel en Praga.</span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-f">Jana</span> je <span class="g-f">vdaná</span>, má <span class="g-ma">manžela</span> <span class="g-ma">Jakuba</span> a dvě <span class="g-n">děti</span>. Ráda vaří a má ráda českou <span class="g-f">hudbu</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Jana está casada, tiene un marido Jakub y dos hijos. Le gusta cocinar y le gusta la música checa.</span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-ma">Lucas</span> je <span class="g-ma">Francouz</span>, je <span class="g-ma">student</span> a má moc rád české <span class="g-n">pivo</span>. Bydlí v <span class="g-f">Praze</span> už tři <span class="g-mi">měsíce</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Lucas es francés, es estudiante y le encanta la cerveza checa. Vive en Praga ya tres meses.</span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-f">Sofia</span> je z <span class="g-f">Barcelony</span>, není <span class="g-f">vdaná</span>, je jí dvacet pět <span class="g-mi">let</span>. Nemá ráda <span class="g-mi">knedlíky</span>, ale líbí se jí <span class="g-n">divadlo</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: Sofía es de Barcelona, no está casada, tiene veinticinco años. No le gustan los knedlíky, pero le gusta el teatro.</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Dobrý den, prosím <span class="g-f">jednu kávu</span>, jeden <span class="g-ma">čaj</span> s <span class="g-mi">citronem</span> a dvě <span class="g-n">piva</span>. Kolik to stojí?</span>
+                    <span class="ex-solution solution-toggle">Traducción: Buenos días, por favor un café, un té con limón y dos cervezas. ¿Cuánto cuesta?</span>
+                </li>
+                <li class="exercise-item">
+                    <span>Naše <span class="g-f">rodina</span> má rády české <span class="g-mi">koláče</span> a moji <span class="g-ma">rodiče</span> mají rádi <span class="g-f">Prahu</span> v <span class="g-f">zimě</span>.</span>
+                    <span class="ex-solution solution-toggle">Traducción: A nuestra familia le gustan los pasteles checos y a mis padres les gusta Praga en invierno.</span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- EJERCICIO 2 -->
+        <div class="exercise-card" id="ex2">
+            <h4>Ejercicio 2: Traducción Activa (Escribe en Checo)</h4>
+            <p>Cada frase exige combinar dos o tres temas del bloque (verbo + género + posesivo o número). Se aceptan respuestas sin acentos:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>Soy Carlos, soy de Madrid y tengo treinta y dos años.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 0)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-0" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Jsem Carlos, jsem z Madridu a je mi třicet dva let.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Mi hermana Lenka tiene cinco años y le gusta el teatro.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 1)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-1" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Moje sestra Lenka má pět let a má ráda divadlo.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Tenemos una reserva para cuatro personas, por favor.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 2)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-2" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Máme rezervaci pro čtyři lidi, prosím.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>¿De dónde son ustedes? ¿Son hermanos?</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 3)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-3" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Odkud jste? Jste bratr a sestra?</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>No estoy casado, pero mi amiga Jana está casada.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 4)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-4" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Nejsem ženatý, ale moje kamarádka Jana je vdaná.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>A Lucas le gusta la cerveza, pero a Sofía le gusta el café.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 5)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-5" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Lucas má rád pivo, ale Sofia má ráda kávu.</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>¡Salud, amigos! Praga es una ciudad hermosa.</span>
+                    <input type="text" class="ch-input" oninput="validateEx2(this, 6)" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <span id="feedback-ex2-6" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Na zdraví, přátelé! Praha je krásné město.</strong></span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- EJERCICIO 3 -->
+        <div class="exercise-card" id="ex3">
+            <h4>Ejercicio 3: Gramática y Contexto (Conjuga být y mít)</h4>
+            <p>Rellena con la forma correcta del verbo o la palabra que falta. Atención a la persona, número y al género del sujeto/objeto:</p>
+            <ol class="exercise-list">
+                <li class="exercise-item">
+                    <span>My </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 0)" placeholder="..." autocomplete="off"><span> ze <span class="g-n">Španělska</span>.</span><br>
+                    <small>Pista: <em>"Nosotros somos de España" — být, 1ª plural</em></small>
+                    <span id="feedback-ex3-0" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>jsme</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-f">Jana</span> a <span class="g-ma">Jakub</span> </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 1)" placeholder="..." autocomplete="off"><span> dvě <span class="g-n">děti</span>.</span><br>
+                    <small>Pista: <em>"Jana y Jakub tienen dos hijos" — mít, 3ª plural</em></small>
+                    <span id="feedback-ex3-1" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>mají</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Ne, </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 2)" placeholder="..." autocomplete="off"><span> <span class="g-ma">Čech</span>, jsem <span class="g-ma">Španěl</span>.</span><br>
+                    <small>Pista: <em>"No, no soy checo, soy español" — být negativo, 1ª sg.</em></small>
+                    <span id="feedback-ex3-2" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>nejsem</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-ma">Pane</span> <span class="g-ma">Carlosi</span>, </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 3)" placeholder="..." autocomplete="off"><span> <span class="g-f">rezervaci</span>?</span><br>
+                    <small>Pista: <em>"Sr. Carlos, ¿tiene reserva?" — mít, formal vy</em></small>
+                    <span id="feedback-ex3-3" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>máte</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Dám si </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 4)" placeholder="..." autocomplete="off"><span> <span class="g-f">kávu</span> a jedno <span class="g-n">pivo</span>.</span><br>
+                    <small>Pista: <em>"Tomaré una café (fem.) y una cerveza" — número 1 fem.</em></small>
+                    <span id="feedback-ex3-4" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>jednu</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span></span><input type="text" class="ch-input-short" oninput="validateEx3(this, 5)" placeholder="..." autocomplete="off"><span> se mi <span class="g-f">Praha</span>!</span><br>
+                    <small>Pista: <em>"¡Me gusta Praga!" — líbit se, 3ª sg.</em></small>
+                    <span id="feedback-ex3-5" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Líbí</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span><span class="g-f">Sofia</span> má </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 6)" placeholder="..." autocomplete="off"><span> <span class="g-f">hudbu</span>.</span><br>
+                    <small>Pista: <em>"A Sofía le gusta la música" — rád/ráda concordando con fem.</em></small>
+                    <span id="feedback-ex3-6" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>ráda</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Vítej v </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 7)" placeholder="..." autocomplete="off"><span>!</span><br>
+                    <small>Pista: <em>"¡Bienvenido a Praga!" — declinación locativa de Praha</em></small>
+                    <span id="feedback-ex3-7" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>Praze</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Moji <span class="g-ma">rodiče</span> </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 8)" placeholder="..." autocomplete="off"><span> v <span class="g-f">Olomouci</span>.</span><br>
+                    <small>Pista: <em>"Mis padres están en Olomouc" — být, 3ª plural</em></small>
+                    <span id="feedback-ex3-8" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>jsou</strong></span>
+                </li>
+                <li class="exercise-item">
+                    <span>Na </span><input type="text" class="ch-input-short" oninput="validateEx3(this, 9)" placeholder="..." autocomplete="off"><span>!</span><br>
+                    <small>Pista: <em>"¡Salud!" — brindis típico checo</em></small>
+                    <span id="feedback-ex3-9" class="feedback"></span>
+                    <span class="ex-solution solution-toggle">Solución: <strong>zdraví</strong></span>
+                </li>
+            </ol>
+        </div>
+    </section>
+</div>
+
+<script>
+    function togglePronunciation() {
+        document.querySelectorAll('.pronunciation-text').forEach(f => f.classList.toggle('hidden'));
+    }
+
+    function toggleTranslation() {
+        const trans = document.querySelectorAll('.spanish-block');
+        const btn = document.querySelectorAll('.btn')[1];
+        trans.forEach(f => f.classList.toggle('hidden'));
+        btn.textContent = trans[0].classList.contains('hidden') ? "Mostrar Español (Fase Pasiva)" : "Ocultar Español (Fase Activa)";
+    }
+
+    function toggleSolutions() {
+        document.querySelectorAll('.solution-toggle').forEach(s => s.classList.toggle('hidden'));
+    }
+
+    function cleanText(text) {
+        return text.trim().toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?¿¡]/g,"").replace(/\s+/g, " ");
+    }
+
+    function stripDiacritics(text) {
+        return text.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+
+    const answersEx2Strict = [
+        "jsem carlos, jsem z madridu a je mi třicet dva let.",
+        "moje sestra lenka má pět let a má ráda divadlo.",
+        "máme rezervaci pro čtyři lidi, prosím.",
+        "odkud jste? jste bratr a sestra?",
+        "nejsem ženatý, ale moje kamarádka jana je vdaná.",
+        "lucas má rád pivo, ale sofia má ráda kávu.",
+        "na zdraví, přátelé! praha je krásné město."
+    ];
+
+    function validateEx2(input, index) {
+        const val = cleanText(input.value);
+        const feedbackEl = document.getElementById(`feedback-ex2-${index}`);
+        const strictClean = cleanText(answersEx2Strict[index]);
+        const looseClean = stripDiacritics(strictClean);
+        const userLoose = stripDiacritics(val);
+
+        if (val === "") {
+            feedbackEl.textContent = "";
+            input.style.borderColor = "var(--border-color)";
+            return;
+        }
+
+        if (val === strictClean) {
+            feedbackEl.textContent = "✓ ¡Perfecto! Excelente ortografía.";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else if (userLoose === looseClean) {
+            feedbackEl.textContent = "✓ ¡Correcto! Intenta usar los acentos correctos (á, ě, š, ř, í).";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else {
+            feedbackEl.textContent = "✗ Sigue intentándolo...";
+            feedbackEl.className = "feedback incorrect";
+            input.style.borderColor = "var(--error-color)";
+        }
+    }
+
+    const answersEx3 = [
+        ["jsme"],
+        ["mají", "maji"],
+        ["nejsem"],
+        ["máte", "mate"],
+        ["jednu"],
+        ["líbí", "libi"],
+        ["ráda", "rada"],
+        ["praze"],
+        ["jsou"],
+        ["zdraví", "zdravi"]
+    ];
+
+    function validateEx3(input, index) {
+        const val = cleanText(input.value);
+        const feedbackEl = document.getElementById(`feedback-ex3-${index}`);
+
+        if (val === "") {
+            feedbackEl.textContent = "";
+            input.style.borderColor = "var(--border-color)";
+            return;
+        }
+
+        const accepted = answersEx3[index].map(a => cleanText(a));
+        if (accepted.includes(val) || accepted.includes(stripDiacritics(val))) {
+            feedbackEl.textContent = "✓";
+            feedbackEl.className = "feedback correct";
+            input.style.borderColor = "var(--success-color)";
+        } else {
+            feedbackEl.textContent = "✗";
+            feedbackEl.className = "feedback incorrect";
+            input.style.borderColor = "var(--error-color)";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        toggleSolutions();
+    });
+</script>
+
+<!-- Pronunciación (Text-to-Speech del navegador) -->
+<script>
+(function () {
+    var synth = window.speechSynthesis;
+    var supported = !!synth;
+    var csVoice = null;
+    function pickVoice() {
+        if (!supported) return;
+        var voices = synth.getVoices();
+        csVoice = voices.find(function (v) { return /^cs(\b|[-_])/i.test(v.lang); })
+               || voices.find(function (v) { return /czech|česk/i.test(v.name); }) || null;
+    }
+    if (supported) {
+        pickVoice();
+        if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = pickVoice;
+    }
+    function speak(text, btn) {
+        if (!supported) return;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'cs-CZ';
+        if (csVoice) u.voice = csVoice;
+        u.rate = 0.9;
+        u.onstart = function () { btn.classList.add('speaking'); };
+        u.onend = u.onerror = function () { btn.classList.remove('speaking'); };
+        synth.speak(u);
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.czech-text').forEach(function (el) {
+            var text = el.textContent.trim();
+            if (!text) return;
+            var btn = document.createElement('button');
+            btn.className = 'tts-btn';
+            btn.type = 'button';
+            btn.setAttribute('aria-label', 'Reproducir pronunciación');
+            btn.title = supported ? 'Escuchar pronunciación' : 'Tu navegador no soporta síntesis de voz';
+            btn.textContent = '🔊';
+            if (!supported) btn.disabled = true;
+            btn.addEventListener('click', function () { speak(text, btn); });
+            el.insertBefore(btn, el.firstChild);
+        });
+    });
+})();
+</script>
+</body>
+</html>
